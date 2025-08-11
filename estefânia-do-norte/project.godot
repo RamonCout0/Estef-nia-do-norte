@@ -12,8 +12,13 @@ config_version=5
 
 config/name="Estefânia do Norte"
 config/tags=PackedStringArray("2d", "darkfantasy", "indie", "rpg", "topdown")
+run/main_scene="uid://c82u6fbob0xri"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
 
 [display]
 
@@ -24,6 +29,10 @@ window/stretch/mode="canvas_items"
 [dotnet]
 
 project/assembly_name="Estefânia do Norte"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/phantom_camera/plugin.cfg")
 
 [input]
 
