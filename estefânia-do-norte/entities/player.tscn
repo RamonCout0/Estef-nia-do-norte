@@ -308,10 +308,10 @@ frame_progress = 0.41136
 [node name="Camera2D" type="Camera2D" parent="."]
 physics_interpolation_mode = 1
 zoom = Vector2(2, 2)
-limit_left = -191
-limit_top = -279
-limit_right = 641
-limit_bottom = 489
+limit_left = -512
+limit_top = -384
+limit_right = 1728
+limit_bottom = 1216
 
 [node name="PhantomCameraHost" type="Node" parent="Camera2D"]
 process_priority = 300
