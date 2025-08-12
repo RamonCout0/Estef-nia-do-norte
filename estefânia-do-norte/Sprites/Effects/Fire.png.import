@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://doofxuhdre8kv"
-path="res://.godot/imported/Water.png-f0e6487b9344da8c86e44168bc4cb3a3.ctex"
+uid="uid://pda6p4od65hs"
+path="res://.godot/imported/Fire.png-7e63b684d090296931e495158cdc9168.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Terrain/Water/Water.png"
-dest_files=["res://.godot/imported/Water.png-f0e6487b9344da8c86e44168bc4cb3a3.ctex"]
+source_file="res://Sprites/Effects/Fire.png"
+dest_files=["res://.godot/imported/Fire.png-7e63b684d090296931e495158cdc9168.ctex"]
 
 [params]
 

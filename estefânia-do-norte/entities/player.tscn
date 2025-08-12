@@ -1,9 +1,10 @@
-[gd_scene load_steps=38 format=3 uid="uid://tp5wnpmjeysl"]
+[gd_scene load_steps=46 format=3 uid="uid://tp5wnpmjeysl"]
 
 [ext_resource type="Script" uid="uid://cbv8ievjg4pnk" path="res://entities/character_body_2d.gd" id="1_b0kkn"]
 [ext_resource type="Texture2D" uid="uid://clruigvruayfb" path="res://Sprites/Player/Warrior_Attack1.png" id="2_6nm46"]
 [ext_resource type="Texture2D" uid="uid://cirncjtyf7731" path="res://Sprites/Player/Warrior_Attack2.png" id="3_i623q"]
 [ext_resource type="Texture2D" uid="uid://c10t85cs8u2nx" path="res://Sprites/Player/Warrior_Guard.png" id="4_ef06p"]
+[ext_resource type="Texture2D" uid="uid://pda6p4od65hs" path="res://Sprites/Effects/Fire.png" id="4_i623q"]
 [ext_resource type="Texture2D" uid="uid://djo4kbleujt7p" path="res://Sprites/Player/Warrior_Run.png" id="5_tjdhl"]
 [ext_resource type="Texture2D" uid="uid://rnjpmu568wxr" path="res://Sprites/Player/Warrior_Idle.png" id="6_x08pd"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="10_tjdhl"]
@@ -41,6 +42,34 @@ region = Rect2(384, 0, 192, 192)
 [sub_resource type="AtlasTexture" id="AtlasTexture_cgp7q"]
 atlas = ExtResource("3_i623q")
 region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ef06p"]
+atlas = ExtResource("4_i623q")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjdhl"]
+atlas = ExtResource("4_i623q")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x08pd"]
+atlas = ExtResource("4_i623q")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1w6s4"]
+atlas = ExtResource("4_i623q")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yb7tu"]
+atlas = ExtResource("4_i623q")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b338v"]
+atlas = ExtResource("4_i623q")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1mej"]
+atlas = ExtResource("4_i623q")
+region = Rect2(768, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1n8aq"]
 atlas = ExtResource("4_ef06p")
@@ -160,6 +189,32 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_ef06p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tjdhl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x08pd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1w6s4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yb7tu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b338v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1mej")
+}],
+"loop": true,
+"name": &"Warrior_Dash",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_1n8aq")
 }, {
 "duration": 1.0,
@@ -246,8 +301,9 @@ shape = SubResource("RectangleShape2D_hqtel")
 texture_filter = 1
 scale = Vector2(1.09617, 1.05665)
 sprite_frames = SubResource("SpriteFrames_kdgjc")
-animation = &"Warrior_Attack2"
+animation = &"Warrior_Dash"
 autoplay = "idle"
+frame_progress = 0.41136
 
 [node name="Camera2D" type="Camera2D" parent="."]
 physics_interpolation_mode = 1
@@ -261,3 +317,12 @@ limit_bottom = 489
 process_priority = 300
 process_physics_priority = 300
 script = ExtResource("10_tjdhl")
+
+[node name="Dash_Coldown" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="Dashing_timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Dash_Coldown" to="CharacterBody2D" method="_on_dash_coldown_timeout"]
+[connection signal="timeout" from="Dashing_timer" to="CharacterBody2D" method="_on_dashing_timer_timeout"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2p7oondc7cl8"
-path="res://.godot/imported/Rocks_02.png-82b0fa8ebaa0e4a890790c6c1ea1a44e.ctex"
+uid="uid://c1k0r5hvuc8jj"
+path="res://.godot/imported/Rocks_03.png-f07c57afa9009b39a305cf5d8e097504.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Terrain/Water/Rocks/Rocks_02.png"
-dest_files=["res://.godot/imported/Rocks_02.png-82b0fa8ebaa0e4a890790c6c1ea1a44e.ctex"]
+source_file="res://Sprites/Water/Rocks/Rocks_03.png"
+dest_files=["res://.godot/imported/Rocks_03.png-f07c57afa9009b39a305cf5d8e097504.ctex"]
 
 [params]
 
