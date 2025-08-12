@@ -179,6 +179,10 @@ position = Vector2(0, -0.975127)
 [node name="Camera2D" parent="player" index="1"]
 position = Vector2(0, -0.975127)
 scale = Vector2(0.992802, 0.975125)
+limit_left = -10000000
+limit_top = -10000000
+limit_right = 10000000
+limit_bottom = 10000000
 
 [node name="PhantomCamera2D" type="Node2D" parent="." node_paths=PackedStringArray("follow_target")]
 top_level = true
