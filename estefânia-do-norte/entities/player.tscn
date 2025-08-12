@@ -246,7 +246,7 @@ shape = SubResource("RectangleShape2D_hqtel")
 texture_filter = 1
 scale = Vector2(1.09617, 1.05665)
 sprite_frames = SubResource("SpriteFrames_kdgjc")
-animation = &"idle"
+animation = &"Warrior_Attack2"
 autoplay = "idle"
 
 [node name="Camera2D" type="Camera2D" parent="."]
