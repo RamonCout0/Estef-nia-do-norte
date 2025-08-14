@@ -163,10 +163,6 @@ position = Vector2(0, -0.975127)
 position = Vector2(0, -0.975127)
 scale = Vector2(0.992802, 0.975125)
 zoom = Vector2(1, 1)
-limit_left = -512
-limit_top = -384
-limit_right = 1728
-limit_bottom = 1216
 
 [node name="PhantomCamera2D" type="Node2D" parent="." node_paths=PackedStringArray("follow_target")]
 top_level = true

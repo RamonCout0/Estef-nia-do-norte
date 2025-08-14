@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cx6uvhnrwg5q2"]
+
+[ext_resource type="Script" uid="uid://b1fxnsn34xnxr" path="res://Armas/espada.gd" id="1_306qq"]
+[ext_resource type="Texture2D" uid="uid://dh2sqvtedl8rp" path="res://Sprites/Weapons/Sprite-0001.png" id="2_aq5tm"]
+
+[node name="Espada" type="Node2D"]
+script = ExtResource("1_306qq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(13, -1)
+rotation = 1.09956
+scale = Vector2(1.15429, 1.15429)
+texture = ExtResource("2_aq5tm")
