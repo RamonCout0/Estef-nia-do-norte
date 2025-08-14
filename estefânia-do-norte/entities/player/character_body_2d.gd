@@ -161,3 +161,12 @@ func _on_dash_coldown_timeout() -> void:
 
 func _on_dashing_timer_timeout() -> void:
 	dashing = false
+
+func _on_hurt_box_area_entered(area: Area2D) -> void:
+	if area.is_in_group("Hitbox"):
+		print("Player Recebendo Dano")
+
+
+func _on_hit_box_area_entered(area: Area2D) -> void:
+	if area.is_in_group("Hurtbox"):
+		print("Player enviando dano")

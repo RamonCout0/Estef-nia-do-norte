@@ -1,11 +1,12 @@
-[gd_scene load_steps=12 format=4 uid="uid://c82u6fbob0xri"]
+[gd_scene load_steps=13 format=4 uid="uid://c82u6fbob0xri"]
 
-[ext_resource type="PackedScene" uid="uid://tp5wnpmjeysl" path="res://entities/player.tscn" id="1_2mgkc"]
+[ext_resource type="PackedScene" uid="uid://tp5wnpmjeysl" path="res://entities/player/player.tscn" id="1_2mgkc"]
 [ext_resource type="Texture2D" uid="uid://bisenpebun2yw" path="res://Sprites/Terrain/Ground/Tilemap_Flat.png" id="1_w32yo"]
 [ext_resource type="Texture2D" uid="uid://doofxuhdre8kv" path="res://Sprites/Water/Water.png" id="2_i8ckm"]
 [ext_resource type="Texture2D" uid="uid://ba1os157ne1i7" path="res://Sprites/Water/Foam/Foam.png" id="3_vons5"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="6_legw5"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_687qm"]
+[ext_resource type="PackedScene" uid="uid://s2k3bjpe083d" path="res://entities/Enemies/Goblin.tscn" id="7_vons5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_712nc"]
 texture = ExtResource("1_w32yo")
@@ -156,28 +157,24 @@ tile_set = SubResource("TileSet_i8ckm")
 position = Vector2(89, 15)
 scale = Vector2(1.00725, 1.02551)
 
-[node name="CharacterBody2D" parent="player" index="0"]
-position = Vector2(0, -0.975127)
-
 [node name="Camera2D" parent="player" index="1"]
-position = Vector2(0, -0.975127)
 scale = Vector2(0.992802, 0.975125)
 zoom = Vector2(1, 1)
-limit_left = -10000000
-limit_top = -10000000
-limit_right = 10000000
-limit_bottom = 10000000
 
 [node name="PhantomCamera2D" type="Node2D" parent="." node_paths=PackedStringArray("follow_target")]
 top_level = true
-position = Vector2(89, 14)
+position = Vector2(89, 15)
 scale = Vector2(6.31242, 1)
 script = ExtResource("6_legw5")
 follow_mode = 5
-follow_target = NodePath("../player/CharacterBody2D")
+follow_target = NodePath("../player/Player_Body")
 tween_resource = SubResource("Resource_lmpr0")
 dead_zone_width = 0.054
 dead_zone_height = 0.097
 limit_target = NodePath("../TileMapLayer")
 
+[node name="Goblin" parent="." instance=ExtResource("7_vons5")]
+position = Vector2(363, 46)
+
 [editable path="player"]
+[editable path="Goblin"]
