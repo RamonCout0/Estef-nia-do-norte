@@ -5,7 +5,7 @@ const PLAYER_SPEED : float = 200.0
 const SPRINT_SPEED : float = 400.0
 @export var DASH_SPEED : float = 1000
 
-# Direções 
+# Direções
 var mouse_direction = Vector2.ZERO
 var direction = Vector2()
 var DASH_DIRECTION = Vector2()
@@ -31,50 +31,35 @@ var guardando : bool = false
 var canDash : bool = true
 var dashing : bool = false
 var dash_duration := 0.25 # segundos
-@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+
+# Nós
+@onready var anim: AnimationPlayer = $AnimationPlayer
+@onready var sprite: Sprite2D = $Sprite2D  # apenas o Sprite2D para flip
 
 func _ready() -> void:
-	if anim.sprite_frames:
-		anim.sprite_frames = anim.sprite_frames.duplicate(true)
-
-		var attack_anims = [
-			"Warrior_Attack", "Warrior_Attack2",
-			"Warrior_AttackUp", "Warrior_AttackUp2",
-			"Warrior_AttackDown", "Warrior_AttackDown2"
-		]
-		for a in attack_anims:
-			if anim.sprite_frames.has_animation(a):
-				anim.sprite_frames.set_animation_loop(a, false)
-
 	anim.animation_finished.connect(_on_animation_finished)
-	
+
 func _process(delta: float) -> void:
-	
-	# Calcula direção primeiro
 	calcular_direcao()
-	
-	calcular_direcao_mouse() # NOVO
-	
-	# Dash
+	calcular_direcao_mouse()
+
 	iniciar_dash()
 	if dashing:
 		return
-	
-	# Ataque
+
 	iniciar_ataque()
-	
-	# Guarda
+
 	if iniciar_defesa():
 		return
-		
-	# Movimento normal
+
 	if not atacando:
 		moviment_player(delta)
 	else:
 		velocity = Vector2.ZERO
 		move_and_slide()
+
 	regenerar_atributos(delta)
-	
+
 func moviment_player(delta: float) -> void:
 	var input_dir = Input.get_vector("mov_left", "mov_right", "mov_up", "mov_down")
 	var velocidade = Vector2.ZERO
@@ -90,48 +75,47 @@ func moviment_player(delta: float) -> void:
 	velocity = velocidade
 	move_and_slide()
 	stamina = clamp(stamina, 0, max_stamina)
-	
+
 func calcular_direcao() -> void:
 	direction = Vector2(
 		Input.get_action_strength("mov_right") - Input.get_action_strength("mov_left"),
 		Input.get_action_strength("mov_down") - Input.get_action_strength("mov_up")
 	)
-	
+
 func calcular_direcao_mouse() -> void:
 	mouse_direction = (get_global_mouse_position() - global_position).normalized()
-	# Define flip horizontal apenas quando for horizontal
+	# Flip apenas no sprite, nunca no CharacterBody2D
 	if abs(mouse_direction.x) > abs(mouse_direction.y):
-		anim.flip_h = mouse_direction.x < 0
+		sprite.scale.x = -1 if mouse_direction.x < 0 else 1
 	else:
-		anim.flip_h = false
-		
+		sprite.scale.x = 1
+
 func regenerar_atributos(delta: float) -> void:
 	if not Input.is_action_pressed("sprint"):
 		stamina = min(stamina + STAMINA_REGEN * delta, max_stamina)
 	hp = min(hp + HP_REGEN * delta, max_hp)
 	mana = min(mana + MANA_REGEN * delta, max_mana)
-	
+
 # ----------- Sistema de Ações -------------
 
 func iniciar_ataque() -> void:
 	if Input.is_action_just_pressed("attack") and not atacando:
 		atacando = true
 		var anim_prefix = ""
-		# Escolhe prefixo da animação baseado na direção do mouse
 		if abs(mouse_direction.x) > abs(mouse_direction.y):
 			anim_prefix = "Warrior_Attack"
 		elif mouse_direction.y < 0:
 			anim_prefix = "Warrior_AttackUp"
 		else:
 			anim_prefix = "Warrior_AttackDown"
-		# Alterna entre o ataque 1 e 2
+
 		if not attack2:
 			anim.play(anim_prefix)
 			attack2 = true
 		else:
 			anim.play(anim_prefix + "2")
 			attack2 = false
-			
+
 func iniciar_defesa() -> bool:
 	if not atacando and Input.is_action_pressed("guard"):
 		velocity = Vector2.ZERO
@@ -142,9 +126,8 @@ func iniciar_defesa() -> bool:
 	else:
 		guardando = false
 		return false  
-	
+
 func iniciar_dash() -> void:
-	# Impede o dash durante ataque (ou remove essa linha se quiser cancelar o ataque)
 	if atacando:
 		return
 
@@ -160,12 +143,10 @@ func iniciar_dash() -> void:
 		anim.play("Warrior_Dash")
 		move_and_slide()
 
-	
 #--------------- Timers -------------#
 
-func _on_animation_finished() -> void:
-	# Qualquer animação que comece com "Warrior_Attack" conta como ataque
-	if anim.animation.begins_with("Warrior_Attack"):
+func _on_animation_finished(anim_name: String) -> void:
+	if anim_name.begins_with("Warrior_Attack"):
 		atacando = false
 		var input_dir = Input.get_vector("mov_left", "mov_right", "mov_up", "mov_down")
 		if guardando:
@@ -174,9 +155,9 @@ func _on_animation_finished() -> void:
 			anim.play("Warrior_Run")
 		else:
 			anim.play("idle")
-			
+
 func _on_dash_coldown_timeout() -> void:
 	canDash = true
-	
+
 func _on_dashing_timer_timeout() -> void:
 	dashing = false
