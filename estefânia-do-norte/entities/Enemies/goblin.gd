@@ -1,38 +1,69 @@
 extends CharacterBody2D
 
+@export var speed: float = 100.0
+@export var attack_range: float = 50.0
+@export var chase_range: float = 300.0
+@export var stop_distance: float = 30.0  # Distância mínima para parar antes do jogador
+
 @onready var anim: AnimationPlayer = $AnimationPlayer
-@onready var sprite: Sprite2D = $Sprite2D  # Nome do seu sprite no Goblin
-var atacando : bool = false
-var player: Node2D = null
+@onready var sprite: Sprite2D = $Sprite2D
 
-func _process(delta: float) -> void:
-	if atacando == false:
-		anim.play("idle")
+var atacando: bool = false
+var player: CharacterBody2D = null
 
-	# Se tiver player, ajusta a direção do olhar
-	if player:
-		if player.global_position.x < global_position.x:
-			sprite.scale.x = -1   # Olha para a esquerda
+func _ready():
+	player = get_tree().get_first_node_in_group("Player")
+	if player == null:
+		print("Aviso: Nenhum jogador encontrado na cena!")
+
+func _physics_process(delta: float) -> void:
+	if player == null:
+		player = get_tree().get_first_node_in_group("Player")
+		if player == null:
+			velocity = Vector2.ZERO
+			if not atacando:
+				anim.play("idle_goblin")
+			return
+
+	var distance_to_player = global_position.distance_to(player.global_position)
+	var direction = (player.global_position - global_position).normalized()
+
+	# Flip sprite baseado na posição do player
+	sprite.scale.x = -1 if player.global_position.x < global_position.x else 1
+
+	# Parar se o jogador estiver muito longe
+	if distance_to_player > chase_range:
+		velocity = Vector2.ZERO
+		if not atacando:
+			anim.play("idle_goblin")
+		return
+
+	# Ataque se estiver no alcance
+	if distance_to_player <= attack_range:
+		if not atacando:
+			atacando = true
+			velocity = Vector2.ZERO
+			anim.play("Goblin_Attack")
+	else:
+		# Cancelar ataque se saiu do alcance
+		if atacando:
+			atacando = false
+			anim.play("idle_goblin")
 		else:
-			sprite.scale.x = 1  # Olha para a direita
+			# Movimentação: para antes do player
+			if distance_to_player > stop_distance:
+				velocity = direction * speed
+			else:
+				velocity = Vector2.ZERO
+			anim.play("goblin_run" if velocity.length() > 0 else "idle_goblin")
 
-func _on_hitbox_area_entered(area: Area2D) -> void:
-	if area.is_in_group("Hurtbox"):
-		print("Goblin Enviando Dano")
+	# Movimenta respeitando colisões
+	var collision = move_and_collide(velocity * delta)
+	if collision and collision.get_collider() == player:
+		velocity = Vector2.ZERO
 
+# Recebe dano e desaparece
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Hitbox"):
 		print("Goblin Recebendo Dano")
-		owner.queue_free()
-
-func _on_fov_goblin_body_entered(body: Node2D) -> void:
-	atacando = true
-	if body.is_in_group("Player"):
-		player = body
-		anim.play("Goblin_Attack")
-		print ("Goblin Atacando")
-		
-func _on_fov_goblin_body_exited(body: Node2D) -> void:
-	if body.is_in_group("Player"):
-		atacando = false
-		player = null
+		queue_free()

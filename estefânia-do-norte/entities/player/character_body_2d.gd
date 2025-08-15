@@ -162,10 +162,14 @@ func _on_dash_coldown_timeout() -> void:
 func _on_dashing_timer_timeout() -> void:
 	dashing = false
 
+# ----------- Colisões / defesa ----------- #
+
 func _on_hurt_box_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Hitbox"):
-		print("Player Recebendo Dano")
-
+		if guardando and anim.current_animation == "Warrior_Guard":
+			print("Defendendo")
+		else:
+			print("Player Recebendo Dano")
 
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Hurtbox"):
