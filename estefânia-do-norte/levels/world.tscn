@@ -160,6 +160,10 @@ scale = Vector2(1.00725, 1.02551)
 [node name="Camera2D" parent="player" index="1"]
 scale = Vector2(0.992802, 0.975125)
 zoom = Vector2(1, 1)
+limit_left = -512
+limit_top = -384
+limit_right = 1728
+limit_bottom = 1216
 
 [node name="Goblin" parent="." instance=ExtResource("7_vons5")]
 position = Vector2(363, 46)

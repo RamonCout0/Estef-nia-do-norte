@@ -78,9 +78,11 @@ tracks/4/keys = {
 "values": [true, false, true]
 }
 
+
 [sub_resource type="Animation" id="Animation_yfmbo"]
 resource_name = "Goblin_Run"
 length = 0.6
+
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -194,8 +196,10 @@ tracks/4/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_site0"]
+
 resource_name = "idle"
 length = 0.7
+
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -240,6 +244,7 @@ tracks/3/path = NodePath("Sprite2D:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
+
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 1,
@@ -251,7 +256,8 @@ _data = {
 &"Goblin_Attack": SubResource("Animation_6kbav"),
 &"Goblin_Run": SubResource("Animation_yfmbo"),
 &"RESET": SubResource("Animation_jqgrt"),
-&"idle": SubResource("Animation_site0")
+&"goblin_run": SubResource("Animation_yfmbo"),
+&"idle_goblin": SubResource("Animation_site0")
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6kbav"]

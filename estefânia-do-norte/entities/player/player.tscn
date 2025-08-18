@@ -867,10 +867,12 @@ shape = SubResource("CapsuleShape2D_qsoyl")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player_Body"]
 texture_filter = 1
-texture = ExtResource("4_tjdhl")
+texture = ExtResource("4_ef06p")
 hframes = 6
+
 vframes = 8
 frame = 30
+
 
 [node name="HitBox" type="Area2D" parent="Player_Body/Sprite2D" groups=["Hitbox"]]
 collision_layer = 16

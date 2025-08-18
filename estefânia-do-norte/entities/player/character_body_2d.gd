@@ -175,6 +175,7 @@ func _on_dash_coldown_timeout() -> void:
 func _on_dashing_timer_timeout() -> void:
 	dashing = false
 
+
 # ---------------- Colisões ----------------
 func _on_hurt_box_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Hitbox"):
@@ -191,6 +192,7 @@ func _on_hurt_box_area_entered(area: Area2D) -> void:
 		else:
 			print("Player recebeu dano!")
 			# aqui você pode subtrair HP
+
 
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Hurtbox"):
