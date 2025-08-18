@@ -31,6 +31,8 @@ var guardando : bool = false
 var canDash : bool = true
 var dashing : bool = false
 var dash_duration := 0.25 # segundos
+var parry_window : bool = false
+var parry_window_duration := 0.3
 
 # Nós
 @onready var anim: AnimationPlayer = $AnimationPlayer
@@ -39,16 +41,16 @@ var dash_duration := 0.25 # segundos
 func _ready() -> void:
 	anim.animation_finished.connect(_on_animation_finished)
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	calcular_direcao()
 	calcular_direcao_mouse()
 
+	# Prioridade: dash → ataque → defesa → movimento normal
 	iniciar_dash()
 	if dashing:
 		return
 
 	iniciar_ataque()
-
 	if iniciar_defesa():
 		return
 
@@ -60,9 +62,11 @@ func _process(delta: float) -> void:
 
 	regenerar_atributos(delta)
 
+# ---------------- Movimentação ----------------
 func moviment_player(delta: float) -> void:
 	var input_dir = Input.get_vector("mov_left", "mov_right", "mov_up", "mov_down")
 	var velocidade = Vector2.ZERO
+
 	if input_dir != Vector2.ZERO:
 		if Input.is_action_pressed("sprint") and stamina > 0:
 			velocidade = input_dir.normalized() * SPRINT_SPEED
@@ -72,10 +76,12 @@ func moviment_player(delta: float) -> void:
 		anim.play("Warrior_Run")
 	else:
 		anim.play("idle")
+
 	velocity = velocidade
 	move_and_slide()
 	stamina = clamp(stamina, 0, max_stamina)
 
+# ---------------- Direção ----------------
 func calcular_direcao() -> void:
 	direction = Vector2(
 		Input.get_action_strength("mov_right") - Input.get_action_strength("mov_left"),
@@ -84,20 +90,20 @@ func calcular_direcao() -> void:
 
 func calcular_direcao_mouse() -> void:
 	mouse_direction = (get_global_mouse_position() - global_position).normalized()
-	# Flip apenas no sprite, nunca no CharacterBody2D
+	# Flip apenas no sprite
 	if abs(mouse_direction.x) > abs(mouse_direction.y):
 		sprite.scale.x = -1 if mouse_direction.x < 0 else 1
 	else:
 		sprite.scale.x = 1
 
+# ---------------- Regeneração ----------------
 func regenerar_atributos(delta: float) -> void:
 	if not Input.is_action_pressed("sprint"):
 		stamina = min(stamina + STAMINA_REGEN * delta, max_stamina)
 	hp = min(hp + HP_REGEN * delta, max_hp)
 	mana = min(mana + MANA_REGEN * delta, max_mana)
 
-# ----------- Sistema de Ações -------------
-
+# ---------------- Ações ----------------
 func iniciar_ataque() -> void:
 	if Input.is_action_just_pressed("attack") and not atacando:
 		atacando = true
@@ -117,7 +123,15 @@ func iniciar_ataque() -> void:
 			attack2 = false
 
 func iniciar_defesa() -> bool:
-	if not atacando and Input.is_action_pressed("guard"):
+	if not atacando and Input.is_action_just_pressed("guard"): # apertou no frame certo
+		velocity = Vector2.ZERO
+		move_and_slide()
+		guardando = true
+		anim.play("Warrior_Parry") # animação específica de parry (se tiver)
+		parry_window = true
+		$"../Parry_Timer".start(parry_window_duration)
+		return true
+	elif not atacando and Input.is_action_pressed("guard"): #Defesa normal
 		velocity = Vector2.ZERO
 		move_and_slide()
 		guardando = true
@@ -143,8 +157,7 @@ func iniciar_dash() -> void:
 		anim.play("Warrior_Dash")
 		move_and_slide()
 
-#--------------- Timers -------------#
-
+# ---------------- Timers ----------------
 func _on_animation_finished(anim_name: String) -> void:
 	if anim_name.begins_with("Warrior_Attack"):
 		atacando = false
@@ -162,11 +175,27 @@ func _on_dash_coldown_timeout() -> void:
 func _on_dashing_timer_timeout() -> void:
 	dashing = false
 
+# ---------------- Colisões ----------------
 func _on_hurt_box_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Hitbox"):
-		print("Player Recebendo Dano")
-
+		var inimigo = area.get_parent().get_parent()
+		if guardando:
+			if parry_window:
+				print("PARRY! Inimigo atordoado")
+				if inimigo.has_method("stun"):
+					inimigo.stun(1.5) # inimigo fica atordoado 1.5s
+					print("Stunado")
+				parry_window = false
+			else:
+				print("Defendeu, mas sem parry")
+		else:
+			print("Player recebeu dano!")
+			# aqui você pode subtrair HP
 
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Hurtbox"):
 		print("Player enviando dano")
+
+
+func _on_parry_timer_timeout() -> void:
+	parry_window = false

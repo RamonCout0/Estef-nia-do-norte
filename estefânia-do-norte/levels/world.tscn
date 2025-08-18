@@ -161,6 +161,9 @@ scale = Vector2(1.00725, 1.02551)
 scale = Vector2(0.992802, 0.975125)
 zoom = Vector2(1, 1)
 
+[node name="Goblin" parent="." instance=ExtResource("7_vons5")]
+position = Vector2(363, 46)
+
 [node name="PhantomCamera2D" type="Node2D" parent="." node_paths=PackedStringArray("follow_target")]
 top_level = true
 position = Vector2(89, 15)
@@ -172,9 +175,6 @@ tween_resource = SubResource("Resource_lmpr0")
 dead_zone_width = 0.054
 dead_zone_height = 0.097
 limit_target = NodePath("../TileMapLayer")
-
-[node name="Goblin" parent="." instance=ExtResource("7_vons5")]
-position = Vector2(363, 46)
 
 [editable path="player"]
 [editable path="Goblin"]
