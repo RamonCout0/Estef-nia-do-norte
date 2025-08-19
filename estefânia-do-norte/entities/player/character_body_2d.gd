@@ -203,6 +203,7 @@ func _on_hurt_box_area_entered(area: Area2D) -> void:
 		else:
 			take_damage(10)
 
+
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Hurtbox"):
 		print("Player enviando dano")

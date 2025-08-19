@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ba1os157ne1i7"
-path="res://.godot/imported/Foam.png-a4bb2e549a0b94047e7694da47f80292.ctex"
+uid="uid://j2enib026rig"
+path="res://.godot/imported/Rock1.png-7920c3e179021f61beccf51f5dcb94ea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Water/Foam/Foam.png"
-dest_files=["res://.godot/imported/Foam.png-a4bb2e549a0b94047e7694da47f80292.ctex"]
+source_file="res://Sprites/Decorations/Rocks/Rock1.png"
+dest_files=["res://.godot/imported/Rock1.png-7920c3e179021f61beccf51f5dcb94ea.ctex"]
 
 [params]
 

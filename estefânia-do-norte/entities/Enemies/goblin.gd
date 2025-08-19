@@ -13,6 +13,8 @@ var player: CharacterBody2D = null
 var perseguindo: bool = false
 var atacando: bool = false
 
+var morto: bool = false
+
 # Controle de estados
 enum State { IDLE, CHASE, ATTACK, STUN }
 var state: State = State.IDLE
@@ -28,6 +30,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+  if morto:
+		return  # Se morreu, não faz mais nada
 	match state:
 		State.IDLE:
 			process_idle(delta)
@@ -165,9 +169,25 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 
 
 # ---------------- Hurtbox ----------------
+# Recebe dano e toca animações de morte
 func _on_hurtbox_area_entered(area: Area2D) -> void:
-	if area.is_in_group("Hitbox"):
-		print("Goblin Recebeu dano")
-		# Exemplo: pode chamar stun ou morrer
-		# stun(1.5) 
+	if area.is_in_group("Hitbox") and not morto:
+		print("Goblin Recebendo Dano")
+		morto = true
+		velocity = Vector2.ZERO
+		# Primeira animação (morte normal)
+		anim.play("Dead_goblin")
+		await anim.animation_finished
+		# Segunda animação (caveira sumindo)
+		anim.play("Dead_goblin2")
+		await anim.animation_finished
+		# Remove o goblin da cena
+		# Primeira animação (morte normal)
+		anim.play("Dead_goblin")
+		await anim.animation_finished
+		# Segunda animação (caveira sumindo)
+		anim.play("Dead_goblin2")
+		await anim.animation_finished
+		# Remove o goblin da cena
+
 		queue_free()
