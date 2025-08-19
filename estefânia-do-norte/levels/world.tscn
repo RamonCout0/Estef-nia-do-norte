@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=4 uid="uid://c82u6fbob0xri"]
+[gd_scene load_steps=14 format=4 uid="uid://c82u6fbob0xri"]
 
 [ext_resource type="PackedScene" uid="uid://tp5wnpmjeysl" path="res://entities/player/player.tscn" id="1_2mgkc"]
 [ext_resource type="Texture2D" uid="uid://bisenpebun2yw" path="res://Sprites/Terrain/Ground/Tilemap_Flat.png" id="1_w32yo"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="6_legw5"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_687qm"]
 [ext_resource type="PackedScene" uid="uid://s2k3bjpe083d" path="res://entities/Enemies/Goblin.tscn" id="7_vons5"]
+[ext_resource type="PackedScene" uid="uid://b1sovog6p7l6n" path="res://UI/HUD.tscn" id="8_legw5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_712nc"]
 texture = ExtResource("1_w32yo")
@@ -176,5 +177,14 @@ dead_zone_width = 0.054
 dead_zone_height = 0.097
 limit_target = NodePath("../TileMapLayer")
 
+[node name="Hud" parent="." instance=ExtResource("8_legw5")]
+
+[node name="HealthBar" parent="Hud/HUD/UI" index="0" node_paths=PackedStringArray("player")]
+player = NodePath("../../../../player/Player_Body")
+
+[node name="StaminaBar" parent="Hud/HUD/UI" index="1" node_paths=PackedStringArray("player")]
+player = NodePath("../../../../player/Player_Body")
+
 [editable path="player"]
 [editable path="Goblin"]
+[editable path="Hud"]

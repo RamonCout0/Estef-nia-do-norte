@@ -5,8 +5,8 @@ extends CharacterBody2D
 
 @onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
-@onready var hitbox: Area2D = $Hitbox
-@onready var hurtbox: Area2D = $Hurtbox
+@onready var hitbox: Area2D = $Sprite2D/Hitbox
+@onready var hurtbox: Area2D = $Sprite2D/Hurtbox
 @onready var fov: Area2D = $FOV_Goblin
 
 var player: CharacterBody2D = null
@@ -161,6 +161,7 @@ func stun(time: float) -> void:
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Hurtbox") and state == State.ATTACK:
 		print("Goblin aplicou dano ao Player!")
+		player.take_damage(20)
 
 
 # ---------------- Hurtbox ----------------
