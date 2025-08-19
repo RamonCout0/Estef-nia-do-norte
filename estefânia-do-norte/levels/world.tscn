@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=4 uid="uid://c82u6fbob0xri"]
+[gd_scene load_steps=9 format=3 uid="uid://c82u6fbob0xri"]
 
 [ext_resource type="PackedScene" uid="uid://tp5wnpmjeysl" path="res://entities/player/player.tscn" id="1_2mgkc"]
 [ext_resource type="PackedScene" uid="uid://c1omw33107auq" path="res://levels/mapa.tscn" id="1_i8ckm"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="6_legw5"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_687qm"]
+[ext_resource type="Script" uid="uid://c5vpg21u6ytin" path="res://levels/goblin_spawner.gd" id="7_legw5"]
 [ext_resource type="PackedScene" uid="uid://s2k3bjpe083d" path="res://entities/Enemies/Goblin.tscn" id="7_vons5"]
 [ext_resource type="PackedScene" uid="uid://b1sovog6p7l6n" path="res://UI/HUD.tscn" id="8_legw5"]
 
@@ -18,9 +19,6 @@ ease = 2
 [node name="Map" parent="." instance=ExtResource("1_i8ckm")]
 position = Vector2(-581, -606)
 
-[node name="construction" parent="Map" index="7"]
-tile_map_data = PackedByteArray("AAArABkAAQAAAAAAAAAxABkAAQAAAAAAAAAuABcAAgAAAAAAAAAuABUAAgAAAAAAAAAuABMAAgAAAAAAAAAuABIAAgAAAAAAAAAuABAAAgAAAAAAAAAuABkAAgAAAAAAAAA=")
-
 [node name="player" parent="." instance=ExtResource("1_2mgkc")]
 position = Vector2(89, 15)
 scale = Vector2(1.00725, 1.02551)
@@ -31,12 +29,6 @@ zoom = Vector2(1, 1)
 
 [node name="Goblin" parent="." instance=ExtResource("7_vons5")]
 position = Vector2(363, 46)
-
-[node name="Goblin2" parent="." instance=ExtResource("7_vons5")]
-position = Vector2(-67, 746)
-
-[node name="Goblin3" parent="." instance=ExtResource("7_vons5")]
-position = Vector2(1028, 846)
 
 [node name="PhantomCamera2D" type="Node2D" parent="." node_paths=PackedStringArray("follow_target")]
 top_level = true
@@ -57,9 +49,14 @@ player = NodePath("../../../../player/Player_Body")
 [node name="StaminaBar" parent="Hud/HUD/UI" index="1" node_paths=PackedStringArray("player")]
 player = NodePath("../../../../player/Player_Body")
 
+[node name="GoblinSpawner" type="Node2D" parent="."]
+script = ExtResource("7_legw5")
+
+[node name="Timer" type="Timer" parent="GoblinSpawner"]
+wait_time = 2.0
+autostart = true
+
 [editable path="Map"]
 [editable path="player"]
 [editable path="Goblin"]
-[editable path="Goblin2"]
-[editable path="Goblin3"]
 [editable path="Hud"]

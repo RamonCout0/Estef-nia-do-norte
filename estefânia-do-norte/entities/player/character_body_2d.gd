@@ -5,7 +5,7 @@ class_name Player
 signal updateHud
 
 # --------- Velocidades ---------
-const PLAYER_SPEED : float = 200.0
+const PLAYER_SPEED : float = 300.0
 const SPRINT_SPEED : float = 400.0 # (não usado)
 @export var DASH_SPEED : float = 1000
 

@@ -14,20 +14,21 @@ var perseguindo: bool = false
 var atacando: bool = false
 
 # Controle de estados
-enum State { IDLE, CHASE, ATTACK, STUN }
+enum State { IDLE, CHASE, ATTACK, STUN, DEAD }
 var state: State = State.IDLE
 
 # Controle de stun
 var stun_duration: float = 0.0
-
 
 func _ready() -> void:
 	fov.body_entered.connect(_on_fov_body_entered)
 	fov.body_exited.connect(_on_fov_body_exited)
 	anim.animation_finished.connect(_on_anim_finished)
 
-
 func _physics_process(delta: float) -> void:
+	if state == State.DEAD:
+		return  # morto não faz nada
+
 	match state:
 		State.IDLE:
 			process_idle(delta)
@@ -38,28 +39,21 @@ func _physics_process(delta: float) -> void:
 		State.STUN:
 			process_stun(delta)
 
-
 # ---------------- Estados ----------------
 func process_idle(delta: float) -> void:
 	velocity = Vector2.ZERO
 	move_and_slide()
 	if anim.has_animation("idle") and not anim.is_playing():
 		anim.play("idle")
-
-	# Se o player estiver no FOV → persegue
 	if player and perseguindo:
 		change_state(State.CHASE)
-
 
 func process_chase(delta: float) -> void:
 	if not player or not perseguindo:
 		change_state(State.IDLE)
 		return
-
 	var direcao = (player.global_position - global_position).normalized()
 	var distancia = global_position.distance_to(player.global_position)
-
-	# vira sprite
 	sprite.scale.x = -1 if player.global_position.x < global_position.x else 1
 
 	if distancia > range_attack:
@@ -70,24 +64,19 @@ func process_chase(delta: float) -> void:
 	else:
 		change_state(State.ATTACK)
 
-
 func process_attack(delta: float) -> void:
 	velocity = Vector2.ZERO
 	move_and_slide()
-	# aqui só espera animação terminar → troca de estado acontece no _on_anim_finished()
-
 
 func process_stun(delta: float) -> void:
 	stun_duration -= delta
 	velocity = Vector2.ZERO
 	move_and_slide()
 	if stun_duration <= 0:
-		# Decide pra onde vai depois do stun
 		if player and perseguindo:
 			change_state(State.CHASE)
 		else:
 			change_state(State.IDLE)
-
 
 # ---------------- Transição de Estados ----------------
 func change_state(new_state: State) -> void:
@@ -109,8 +98,6 @@ func change_state(new_state: State) -> void:
 			move_and_slide()
 			if anim.has_animation("Goblin_Attack"):
 				anim.play("Goblin_Attack")
-			else:
-				print("!! Animação 'Goblin_Attack' não encontrada.")
 
 		State.STUN:
 			atacando = false
@@ -120,29 +107,46 @@ func change_state(new_state: State) -> void:
 			else:
 				anim.play("idle")
 
+		State.DEAD:
+			velocity = Vector2.ZERO
+			atacando = false
+			perseguindo = false
+
+			# ---------- DESATIVA COLISÕES ----------
+			hitbox.monitoring = false
+			hurtbox.monitoring = false
+			fov.monitoring = false
+			collision_layer = 0
+			collision_mask = 0
+			# ---------------------------------------
+
+			if anim.has_animation("Dead_goblin"):
+				anim.play("Dead_goblin")
+			else:
+				queue_free()  # caso não tenha animação, remove direto
 
 # ---------------- FOV ----------------
 func _on_fov_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Player"):
+	if body.is_in_group("Player") and state != State.DEAD:
 		perseguindo = true
 		player = body
 		if state == State.IDLE:
 			change_state(State.CHASE)
 
-
 func _on_fov_body_exited(body: Node2D) -> void:
 	if body == player:
 		perseguindo = false
 		player = null
-		if state != State.STUN and state != State.ATTACK:
+		if state not in [State.STUN, State.ATTACK, State.DEAD]:
 			change_state(State.IDLE)
-
 
 # ---------------- Ataque ----------------
 func _on_anim_finished(anim_name: StringName) -> void:
-	if anim_name == "Goblin_Attack":
+	if state == State.DEAD and anim_name == "Dead_goblin":
+		queue_free()  # remove o goblin depois da animação
+
+	if anim_name == "Goblin_Attack" and state == State.ATTACK:
 		atacando = false
-		# Decide próximo estado
 		if player and global_position.distance_to(player.global_position) <= range_attack:
 			change_state(State.ATTACK)
 		elif player and perseguindo:
@@ -150,12 +154,12 @@ func _on_anim_finished(anim_name: StringName) -> void:
 		else:
 			change_state(State.IDLE)
 
-
 # ---------------- Stun -----------------
 func stun(time: float) -> void:
+	if state == State.DEAD:
+		return
 	stun_duration = time
 	change_state(State.STUN)
-
 
 # ---------------- Hitbox ----------------
 func _on_hitbox_area_entered(area: Area2D) -> void:
@@ -163,11 +167,10 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		print("Goblin aplicou dano ao Player!")
 		player.take_damage(20)
 
-
 # ---------------- Hurtbox ----------------
 func _on_hurtbox_area_entered(area: Area2D) -> void:
+	if state == State.DEAD:
+		return
 	if area.is_in_group("Hitbox"):
 		print("Goblin Recebeu dano")
-		# Exemplo: pode chamar stun ou morrer
-		# stun(1.5) 
-		queue_free()
+		change_state(State.DEAD)
