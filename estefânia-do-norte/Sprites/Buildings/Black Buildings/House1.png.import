@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hxj284m08whr"
-path="res://.godot/imported/Rocks_01.png-cfa0ec5b3151859f4c46dd8b25b433dc.ctex"
+uid="uid://hgadvweqnhxx"
+path="res://.godot/imported/House1.png-7d240d88a66fa896126f0c2d7e3b91d3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Water/Rocks/Rocks_01.png"
-dest_files=["res://.godot/imported/Rocks_01.png-cfa0ec5b3151859f4c46dd8b25b433dc.ctex"]
+source_file="res://Sprites/Buildings/Black Buildings/House1.png"
+dest_files=["res://.godot/imported/House1.png-7d240d88a66fa896126f0c2d7e3b91d3.ctex"]
 
 [params]
 

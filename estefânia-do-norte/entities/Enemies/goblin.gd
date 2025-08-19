@@ -9,6 +9,7 @@ extends CharacterBody2D
 @onready var sprite: Sprite2D = $Sprite2D
 
 var atacando: bool = false
+var morto: bool = false
 var player: CharacterBody2D = null
 
 func _ready():
@@ -17,6 +18,9 @@ func _ready():
 		print("Aviso: Nenhum jogador encontrado na cena!")
 
 func _physics_process(delta: float) -> void:
+	if morto:
+		return  # Se morreu, não faz mais nada
+
 	if player == null:
 		player = get_tree().get_first_node_in_group("Player")
 		if player == null:
@@ -62,8 +66,17 @@ func _physics_process(delta: float) -> void:
 	if collision and collision.get_collider() == player:
 		velocity = Vector2.ZERO
 
-# Recebe dano e desaparece
+# Recebe dano e toca animações de morte
 func _on_hurtbox_area_entered(area: Area2D) -> void:
-	if area.is_in_group("Hitbox"):
+	if area.is_in_group("Hitbox") and not morto:
 		print("Goblin Recebendo Dano")
+		morto = true
+		velocity = Vector2.ZERO
+		# Primeira animação (morte normal)
+		anim.play("Dead_goblin")
+		await anim.animation_finished
+		# Segunda animação (caveira sumindo)
+		anim.play("Dead_goblin2")
+		await anim.animation_finished
+		# Remove o goblin da cena
 		queue_free()
