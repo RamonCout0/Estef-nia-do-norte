@@ -899,6 +899,10 @@ libraries = {
 [node name="Camera2D" type="Camera2D" parent="."]
 physics_interpolation_mode = 1
 zoom = Vector2(2, 2)
+limit_left = -567
+limit_top = -595
+limit_right = 3977
+limit_bottom = 2925
 
 [node name="PhantomCameraHost" type="Node" parent="Camera2D"]
 process_priority = 300

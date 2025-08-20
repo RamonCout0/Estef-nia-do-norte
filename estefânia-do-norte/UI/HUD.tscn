@@ -1,7 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://b1sovog6p7l6n"]
+[gd_scene load_steps=12 format=3 uid="uid://b1sovog6p7l6n"]
 
 [ext_resource type="Script" uid="uid://bj6xras5pq00o" path="res://UI/HealthBar.gd" id="1_yixhe"]
 [ext_resource type="Script" uid="uid://b3xg86ltkvgkq" path="res://UI/StaminaBar.gd" id="2_ijstf"]
+[ext_resource type="Texture2D" uid="uid://dn7ektn2jjcvj" path="res://Sprites/Skills/Skill 1 - Azrael.webp" id="3_4n7mi"]
+[ext_resource type="Texture2D" uid="uid://hs06gv8knc88" path="res://Sprites/UI/Azael_img.webp" id="4_uk570"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yixhe"]
 bg_color = Color(1, 1, 1, 1)
@@ -42,6 +44,18 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.8, 0.8, 0.8, 0)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f2wx0"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gppie"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uk570"]
+font_size = 30
+
 [node name="Hud" type="Node2D"]
 
 [node name="HUD" type="CanvasLayer" parent="."]
@@ -61,12 +75,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 19.0
-offset_top = 12.0
-offset_right = -721.0
-offset_bottom = -508.0
+offset_left = 253.0
+offset_top = 982.0
+offset_right = -1067.0
+offset_bottom = -63.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.997118, 1)
 theme_override_styles/background = SubResource("StyleBoxFlat_yixhe")
 theme_override_styles/fill = SubResource("StyleBoxFlat_4n7mi")
 value = 100.0
@@ -80,14 +95,98 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 17.0
-offset_top = 35.0
-offset_right = -760.715
-offset_bottom = -494.32
+offset_left = 251.0
+offset_top = 1028.89
+offset_right = -1169.0
+offset_bottom = -26.115
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1, 1.00544)
 theme_override_styles/background = SubResource("StyleBoxFlat_ijstf")
 theme_override_styles/fill = SubResource("StyleBoxFlat_uk570")
 value = 100.0
 show_percentage = false
 script = ExtResource("2_ijstf")
+
+[node name="SkillBar" type="HBoxContainer" parent="HUD/UI"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 415.0
+offset_top = -109.0
+offset_right = 795.0
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 20
+
+[node name="TextureButton" type="TextureButton" parent="HUD/UI/SkillBar"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture_normal = ExtResource("3_4n7mi")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="TextureButton2" type="TextureButton" parent="HUD/UI/SkillBar"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture_normal = ExtResource("3_4n7mi")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="TextureButton3" type="TextureButton" parent="HUD/UI/SkillBar"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture_normal = ExtResource("3_4n7mi")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="TextureButton4" type="TextureButton" parent="HUD/UI/SkillBar"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture_normal = ExtResource("3_4n7mi")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="ExperienceBar" type="ProgressBar" parent="HUD/UI"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -959.0
+offset_top = -11.0
+offset_right = 959.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_f2wx0")
+theme_override_styles/fill = SubResource("StyleBoxFlat_gppie")
+value = 75.0
+show_percentage = false
+
+[node name="TextureRect" type="TextureRect" parent="HUD/UI"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 23.0
+offset_top = -183.0
+offset_right = 190.0
+offset_bottom = -16.0
+grow_vertical = 0
+texture = ExtResource("4_uk570")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="HUD/UI"]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 848.0
+offset_right = 147.0
+offset_bottom = 890.0
+text = "Arzael"
+label_settings = SubResource("LabelSettings_uk570")
