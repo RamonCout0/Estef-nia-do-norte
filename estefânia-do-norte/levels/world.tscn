@@ -27,10 +27,6 @@ scale = Vector2(1.00725, 1.02551)
 position = Vector2(301.812, 0)
 scale = Vector2(0.992802, 0.975125)
 zoom = Vector2(1, 1)
-limit_left = -567
-limit_top = -595
-limit_right = 3977
-limit_bottom = 2925
 
 [node name="Goblin" parent="." instance=ExtResource("7_vons5")]
 position = Vector2(363, 46)
