@@ -1,0 +1,221 @@
+[gd_scene load_steps=11 format=3 uid="uid://dyrwccu7nom2u"]
+
+[ext_resource type="Script" uid="uid://dnmr4c5ql5tpc" path="res://entities/Enemies/tnt.gd" id="1_l2n2e"]
+[ext_resource type="Texture2D" uid="uid://8e8gofmwyktn" path="res://Sprites/Dynamite/Dynamite.png" id="1_paw8u"]
+[ext_resource type="Texture2D" uid="uid://pda6p4od65hs" path="res://Sprites/Effects/Fire.png" id="2_l2n2e"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l2n2e"]
+radius = 33.0
+height = 92.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_25ky1"]
+radius = 8.54329
+height = 59.0292
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d5oto"]
+radius = 8.93235
+height = 56.4585
+
+[sub_resource type="Animation" id="Animation_pqscc"]
+resource_name = "idle_TNT"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TNT:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_paw8u")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TNT:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TNT:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TNT:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_uy7mv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TNT:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_paw8u")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TNT:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TNT:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TNT:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_v4482"]
+resource_name = "explosao_TNT"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TNT:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_l2n2e")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TNT:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TNT:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TNT:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5mgh0"]
+_data = {
+&"RESET": SubResource("Animation_uy7mv"),
+&"explosao_TNT": SubResource("Animation_v4482"),
+&"idle_TNT": SubResource("Animation_pqscc")
+}
+
+[node name="TNT" type="CharacterBody2D"]
+script = ExtResource("1_l2n2e")
+
+[node name="TNT" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_paw8u")
+hframes = 6
+
+[node name="Hitbox_Explosao" type="Area2D" parent="TNT" groups=["Hitbox"]]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TNT/Hitbox_Explosao"]
+position = Vector2(-1, -1)
+shape = SubResource("CapsuleShape2D_l2n2e")
+disabled = true
+
+[node name="Hurtbox" type="Area2D" parent="TNT" groups=["Hurtbox"]]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TNT/Hurtbox"]
+position = Vector2(1, -3)
+rotation = 0.371695
+shape = SubResource("CapsuleShape2D_25ky1")
+debug_color = Color(0.993292, 0, 0.239762, 0.42)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(1, -4)
+rotation = 0.412003
+shape = SubResource("CapsuleShape2D_d5oto")
+disabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_5mgh0")
+}
+
+[connection signal="area_entered" from="TNT/Hitbox_Explosao" to="." method="_on_hitbox_explosao_area_entered"]
+[connection signal="body_entered" from="TNT/Hurtbox" to="." method="_on_hurtbox_body_entered"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

@@ -3,6 +3,7 @@ extends CharacterBody2D
 @export var velocidade: float = 120.0
 @export var range_attack: float = 200.0
 @export var distancia_minima: float = 100.0 # distância em que ele foge do player
+@export var tnt_scene: PackedScene = preload("res://entities/Enemies/tnt.tscn") # ajuste o caminho da sua TNT
 
 @onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
@@ -21,7 +22,7 @@ func _ready() -> void:
 	fov.body_entered.connect(_on_fov_body_entered)
 	fov.body_exited.connect(_on_fov_body_exited)
 	anim.animation_finished.connect(_on_anim_finished)
-	hurtbox.area_entered.connect(_on_hurtbox_area_entered) # Conecta o sinal do hurtbox
+	hurtbox.area_entered.connect(_on_hurtbox_area_entered)
 
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
@@ -147,6 +148,19 @@ func _on_anim_finished(anim_name: StringName) -> void:
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	if state == State.DEAD:
 		return
-	if area.is_in_group("Hitbox"): # ataques do player precisam estar nesse grupo
+	if area.is_in_group("Hitbox"):
 		print("TNT recebeu dano -> morreu")
 		change_state(State.DEAD)
+
+# ---------------- Lançar TNT ----------------
+func lancar_tnt():
+	if not player or not tnt_scene:
+		return
+
+	var tnt = tnt_scene.instantiate()
+	get_parent().add_child(tnt)
+	tnt.global_position = global_position
+
+	var direcao = (player.global_position - global_position).normalized()
+	if tnt.has_method("set_direcao"):
+		tnt.set_direcao(direcao)
