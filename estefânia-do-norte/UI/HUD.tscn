@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://bj6xras5pq00o" path="res://UI/HealthBar.gd" id="1_yixhe"]
 [ext_resource type="Script" uid="uid://b3xg86ltkvgkq" path="res://UI/StaminaBar.gd" id="2_ijstf"]
 [ext_resource type="Script" uid="uid://bvgw8hs18j6d8" path="res://UI/mana_bar.gd" id="3_f2wx0"]
-[ext_resource type="Script" uid="uid://jt7pbuf7jkbc" path="res://UI/skill_bar.gd" id="4_am7sw"]
-[ext_resource type="Texture2D" uid="uid://hs06gv8knc88" path="res://Sprites/UI/Azael_img.webp" id="4_uk570"]
+[ext_resource type="Script" uid="uid://jt7pbuf7jkbc" path="res://UI/Skills/skill_bar.gd" id="4_am7sw"]
 [ext_resource type="Texture2D" uid="uid://cjccexpcufu68" path="res://Sprites/UI/Banners/Banner_Vertical.png" id="5_7i7fj"]
-[ext_resource type="Script" uid="uid://cfg87dscaq2uo" path="res://UI/spell_button.gd" id="5_rbci0"]
+[ext_resource type="Script" uid="uid://cfg87dscaq2uo" path="res://UI/Skills/spell_button.gd" id="5_rbci0"]
 [ext_resource type="FontFile" uid="uid://b7mo7ivemu7vc" path="res://Sprites/UI/Alice in Wonderland.ttf" id="6_rbci0"]
 [ext_resource type="Texture2D" uid="uid://chq5bytsf68to" path="res://Sprites/UI/Banners/Carved_9Slides.png" id="8_am7sw"]
+[ext_resource type="Texture2D" uid="uid://pdvvhn3b426h" path="res://entities/player-Arzael/Arzael/Arzael-Perfil.png" id="9_7i7fj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yixhe"]
 bg_color = Color(1, 1, 1, 1)
@@ -259,24 +259,29 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 23.0
-offset_top = -183.0
-offset_right = 190.0
-offset_bottom = -16.0
+offset_left = 39.0
+offset_top = -190.0
+offset_right = 206.0
+offset_bottom = -23.0
 grow_vertical = 0
-texture = ExtResource("4_uk570")
+texture = ExtResource("9_7i7fj")
 expand_mode = 1
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="HUD/UI"]
-layout_mode = 0
-offset_left = 57.0
-offset_top = 848.0
-offset_right = 147.0
-offset_bottom = 890.0
+[node name="Label" type="Label" parent="HUD/UI/TextureRect"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -45.0
+offset_top = -31.0
+offset_right = 45.0
+offset_bottom = 4.0
+grow_horizontal = 2
 theme_override_fonts/font = ExtResource("6_rbci0")
 text = "Arzael"
 label_settings = SubResource("LabelSettings_uk570")
+horizontal_alignment = 1
 
 [connection signal="pressed" from="HUD/UI/SkillBar/SpellButton" to="HUD/UI/SkillBar/SpellButton" method="_on_pressed"]
 [connection signal="timeout" from="HUD/UI/SkillBar/SpellButton/Timer" to="HUD/UI/SkillBar/SpellButton" method="_on_timer_timeout"]

@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @export var velocidade: float = 100.0
 @export var range_attack: float = 100.0
+@export var atack_damage: float = 20.0
 
 @onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
@@ -13,14 +14,44 @@ var player: CharacterBody2D = null
 var perseguindo: bool = false
 var atacando: bool = false
 
+# Atributos
+
+@export var max_hp: int: set = _set_max_hp
+func _set_max_hp(value: int):
+	max_hp = value
+	$Control/Enemy_HeathBar.max_value = value
+	
+var current_hp : int: set = _set_hp
+func  _set_hp(value:int ):
+	current_hp = value
+	$Control/Enemy_HeathBar.value = value
+	
+@export var max_postureBreaker : int: set = _set_max_postureBreaker
+func _set_max_postureBreaker(value: int):
+	max_postureBreaker = value
+	$Control/Enemy_PostureBar.value = value
+	
+var current_postureBreaker : int: set = _set_postureBreaker
+func _set_postureBreaker(value: int):
+	current_postureBreaker = value
+	$Control/Enemy_PostureBar. value = value
+
+# Signals
+
+signal updateHud
+
 # Controle de estados
 enum State { IDLE, CHASE, ATTACK, STUN, DEAD }
 var state: State = State.IDLE
 
 # Controle de stun
-var stun_duration: float = 0.0
+var stun_duration: float = 2.0
 
 func _ready() -> void:
+	max_hp = 100
+	current_hp = max_hp
+	max_postureBreaker = 100
+	current_postureBreaker = 0
 	fov.body_entered.connect(_on_fov_body_entered)
 	fov.body_exited.connect(_on_fov_body_exited)
 	anim.animation_finished.connect(_on_anim_finished)
@@ -73,6 +104,8 @@ func process_stun(delta: float) -> void:
 	velocity = Vector2.ZERO
 	move_and_slide()
 	if stun_duration <= 0:
+		current_postureBreaker = 0
+		stun_duration = 2.0
 		if player and perseguindo:
 			change_state(State.CHASE)
 		else:
@@ -160,12 +193,25 @@ func stun(time: float) -> void:
 		return
 	stun_duration = time
 	change_state(State.STUN)
+	
+	
+# --------------- Take ------------------
+
+func take_damage(amount: int):
+	current_hp -= amount
+	if current_hp <= 0:
+		change_state(State.DEAD)
+		
+func take_posture(amount: int):
+	current_postureBreaker += amount
+	if current_postureBreaker >= 100:
+		stun(stun_duration)
 
 # ---------------- Hitbox ----------------
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Hurtbox") and state == State.ATTACK:
 		print("Goblin aplicou dano ao Player!")
-		player.take_damage(20)
+		player.take_damage(atack_damage)
 
 # ---------------- Hurtbox ----------------
 func _on_hurtbox_area_entered(area: Area2D) -> void:
@@ -173,4 +219,3 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 		return
 	if area.is_in_group("Hitbox"):
 		print("Goblin Recebeu dano")
-		change_state(State.DEAD)

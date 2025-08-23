@@ -1,12 +1,13 @@
-[gd_scene load_steps=14 format=3 uid="uid://s2k3bjpe083d"]
+[gd_scene load_steps=18 format=3 uid="uid://s2k3bjpe083d"]
 
 [ext_resource type="Script" uid="uid://cri4qk4y831lj" path="res://entities/Enemies/Goblin/goblin.gd" id="1_4djey"]
 [ext_resource type="Texture2D" uid="uid://lr1vfcudjna2" path="res://Sprites/Enemies/Torch_Blue.png" id="2_fopdl"]
 [ext_resource type="Texture2D" uid="uid://chyn161boitax" path="res://Sprites/Effects/Dead.png" id="3_ptmkm"]
+[ext_resource type="Script" uid="uid://b4omaauxcblv0" path="res://entities/Enemies/Goblin/enemy_heath_bar.gd" id="4_fopdl"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h644k"]
-radius = 23.0
-height = 52.0
+radius = 32.0
+height = 74.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6kbav"]
 size = Vector2(26, 68)
@@ -311,6 +312,15 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_6kbav"]
 radius = 218.277
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ptmkm"]
+bg_color = Color(0, 0, 0, 0.152941)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mo3d8"]
+bg_color = Color(0.953125, 0.18988, 0.18988, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fopdl"]
+bg_color = Color(1, 1, 1, 1)
+
 [node name="Goblin" type="Node2D"]
 
 [node name="Goblin_Body" type="CharacterBody2D" parent="." groups=["Inimigos"]]
@@ -354,6 +364,54 @@ collision_layer = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Goblin_Body/FOV_Goblin"]
 shape = SubResource("CircleShape2D_6kbav")
 debug_color = Color(0.656026, 0.516753, 1.92523e-07, 0.42)
+
+[node name="Control" type="Control" parent="Goblin_Body"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -36.0
+offset_right = 36.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="Enemy_HeathBar" type="ProgressBar" parent="Goblin_Body/Control"]
+custom_minimum_size = Vector2(77, 10.5)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -38.0
+offset_top = -28.0
+offset_right = 39.0
+offset_bottom = -17.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ptmkm")
+theme_override_styles/fill = SubResource("StyleBoxFlat_mo3d8")
+value = 100.0
+show_percentage = false
+script = ExtResource("4_fopdl")
+
+[node name="Enemy_PostureBar" type="ProgressBar" parent="Goblin_Body/Control"]
+custom_minimum_size = Vector2(77, 5)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -38.0
+offset_top = -16.0
+offset_right = 39.0
+offset_bottom = -11.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ptmkm")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fopdl")
+show_percentage = false
+script = ExtResource("4_fopdl")
 
 [connection signal="area_entered" from="Goblin_Body/Sprite2D/Hitbox" to="Goblin_Body" method="_on_hitbox_area_entered"]
 [connection signal="area_exited" from="Goblin_Body/Sprite2D/Hitbox" to="Goblin_Body" method="_on_hitbox_area_exited"]

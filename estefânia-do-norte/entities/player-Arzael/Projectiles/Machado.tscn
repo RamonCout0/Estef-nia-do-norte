@@ -21,3 +21,5 @@ scale = Vector2(0.338192, 0.338192)
 texture = ExtResource("2_ufuyj")
 
 [node name="Machado" type="Node2D" parent="."]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

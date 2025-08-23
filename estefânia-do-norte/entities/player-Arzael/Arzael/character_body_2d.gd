@@ -40,11 +40,12 @@ var dash_duration := 0.25
 var parry_window : bool = false
 var parry_window_duration := 0.3
 
-# --------- Custos ---------
-
-@export var throw_mana_cost: int = 10  # custo de mana por lançamento
-@export var dash_stamina_cost: int = 25  # custo de mana por lançamento
-
+# --------- Custos/dano ---------
+@export var throw_mana_cost: int = 10  
+@export var dash_stamina_cost: int = 25  
+@export var atack_damage: int = 15  
+@export var atack_posture_add: int = 20
+@export var parry_posture_add: int = 50    
 
 # --------- Nós ---------
 @onready var anim: AnimationPlayer = $AnimationPlayer
@@ -58,7 +59,6 @@ func _ready() -> void:
 	current_stamina = max_stamina
 	anim.animation_finished.connect(_on_animation_finished)
 	updateHud.emit()
-	
 	emit_signal("player_ready", self)
 	
 
@@ -90,7 +90,7 @@ func process_idle() -> void:
 	if Input.is_action_just_pressed("throw"):
 		return
 	if Input.is_action_pressed("guard"):
-		change_state(State.GUARD)
+		start_guard()
 		return
 	if Input.is_action_just_pressed("dash") and canDash and direction != Vector2.ZERO:
 		start_dash()
@@ -114,7 +114,7 @@ func process_run() -> void:
 	if Input.is_action_just_pressed("throw"):
 		return
 	if Input.is_action_pressed("guard"):
-		change_state(State.GUARD)
+		start_guard()
 		return
 	if Input.is_action_just_pressed("dash") and canDash:
 		start_dash()
@@ -131,21 +131,16 @@ func process_attack() -> void:
 		change_state(State.IDLE)
 
 func process_throw() -> void:
-	# jogador parado enquanto lança o machado
 	velocity = Vector2.ZERO
 	move_and_slide()
-	# lança o machado só uma vez
 	if anim.current_animation != "Warrior_Throw":
 		return
 	if not anim.is_playing():
 		change_state(State.IDLE)
 
 func process_guard() -> void:
-	if Input.is_action_just_pressed("guard"):
-		anim.play("Warrior_Parry")
-		parry_window = true
-		$"../Parry_Timer".start(parry_window_duration)
-	elif Input.is_action_pressed("guard"):
+	# Enquanto segura defesa
+	if Input.is_action_pressed("guard"):
 		anim.play("Warrior_Guard")
 	else:
 		change_state(State.IDLE)
@@ -181,7 +176,6 @@ func start_attack() -> void:
 	attack2 = !attack2
 
 func start_throw() -> void:
-	# verifica mana
 	if current_mana < throw_mana_cost:
 		return
 	take_mana(throw_mana_cost)
@@ -190,7 +184,6 @@ func start_throw() -> void:
 	change_state(State.THROW)
 	velocity = Vector2.ZERO
 	anim.play("Warrior_Throw")
-	# instancia o machado e lança
 	if machado_scene:
 		var machado = machado_scene.instantiate()
 		machado.global_position = global_position
@@ -201,7 +194,6 @@ func start_throw() -> void:
 func start_dash() -> void:
 	if not canDash or direction == Vector2.ZERO:
 		return
-		
 	if current_stamina < dash_stamina_cost:
 		return
 		
@@ -214,6 +206,15 @@ func start_dash() -> void:
 	velocity = DASH_DIRECTION * DASH_SPEED
 	$"../Dash_Coldown".start()
 	$"../Dashing_timer".start(dash_duration)
+
+func start_guard() -> void:
+	change_state(State.GUARD)
+	anim.play("Warrior_Guard")
+
+	# Abre a janela de parry
+	parry_window = true
+	$"../Parry_Timer".start(parry_window_duration)
+
 
 # ---------------- Direções ----------------
 func calcular_direcao() -> void:
@@ -237,7 +238,6 @@ func regenerar_atributos(delta: float) -> void:
 	updateHud.emit()
 
 # ---------------- Aux ----------------
-
 func take_mana(amount: int):
 	current_mana = max(current_mana - amount, 0)
 	updateHud.emit()
@@ -247,6 +247,15 @@ func take_stamina(amount: int):
 	updateHud.emit()
 
 func take_damage(amount: int):
+	if current_state == State.GUARD and not parry_window:
+		# Defesa normal → reduz dano
+		amount = int(amount * 0.7) 
+		print("Defendeu (Dano mitigado)")
+	elif parry_window:
+		print("Parry ativo, dano anulado!")
+		parry_window = false 
+		return
+		
 	current_hp = max(current_hp - amount, 0)
 	updateHud.emit()
 	if current_hp <= 0:
@@ -268,3 +277,21 @@ func _on_parry_timer_timeout() -> void:
 	parry_window = false
 	
 	
+# ---------------- HitBox/HurtBox ----------------
+func _on_hit_box_area_entered(area: Area2D) -> void:
+	if area.is_in_group("Hurtbox"):
+		var enemy = area.get_parent().get_parent()
+		if enemy.has_method("take_damage"):
+			enemy.take_damage(atack_damage)
+		if enemy.has_method("take_posture"):
+			enemy.take_posture(atack_posture_add)
+		
+
+func _on_hurt_box_area_entered(area: Area2D) -> void:
+	if area.is_in_group("Hitbox"):
+		if parry_window:
+			print("Parry executado!")
+			var enemy = area.get_parent().get_parent()
+			if enemy.has_method("take_posture"):
+				enemy.take_posture(parry_posture_add) 
+			

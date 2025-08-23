@@ -1,7 +1,7 @@
 extends Area2D
 
 @export var speed: float = 800.0
-@export var damage: int = 25
+@export var damage: int = 45.0
 @export var rotation_speed: float = 15.0 # velocidade de giro em rad/s
 var direction: Vector2 = Vector2.ZERO
 
@@ -28,7 +28,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Hurtbox"):
-		var inimigo = area.get_parent()
+		var inimigo = area.get_parent().get_parent()
 		if inimigo.has_method("take_damage"):
 			inimigo.take_damage(damage)
-		queue_free()
+			queue_free()

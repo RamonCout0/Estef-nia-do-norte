@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var goblin_scene: PackedScene = preload("res://entities/Enemies/Goblin/Goblin.tscn") 
-@export var spawn_time: float = 5.0
+@export var spawn_time: float = 1.0
 @export var spawn_positions: Array[Vector2] = [
 	Vector2(100, 200),
 	Vector2(400, 300),
@@ -9,7 +9,7 @@ extends Node2D
 	Vector2(900, 400)
 ]
 @export var max_goblins: int = 10  
-@export var min_distance: float = 10.0 # distância mínima entre goblins no spawn
+@export var min_distance: float = 2.0 # distância mínima entre goblins no spawn
 
 @onready var timer: Timer = $Timer
 

@@ -31,9 +31,10 @@ func _process(delta: float) -> void:
 
 func _on_pressed() -> void:
 	if skill != null:
-		print_tree()
-		skill.cast_spell(player)
-		
+		if(player):
+			skill.cast_spell(player)
+		else:
+			return
 		timer.start()
 		disabled = true
 		set_process(true)
