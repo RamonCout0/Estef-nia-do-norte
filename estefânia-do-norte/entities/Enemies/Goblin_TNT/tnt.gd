@@ -83,8 +83,8 @@ func _on_hitbox_explosao_area_entered(area: Area2D) -> void:
 
 # Função auxiliar para aplicar dano
 func _aplicar_dano(body: Node):
-	if body.is_in_group("Player") and body.has_method("tomar_dano") and body not in corpos_atingidos:
-		body.tomar_dano(dano)
+	if body.is_in_group("Player") and body.has_method("take_damage") and body not in corpos_atingidos:
+		body.take_damage(dano)
 		corpos_atingidos.append(body)
 		print("Dano aplicado a: ", body.name)  # Debug
 

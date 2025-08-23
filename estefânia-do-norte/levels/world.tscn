@@ -1,12 +1,11 @@
-[gd_scene load_steps=10 format=4 uid="uid://c82u6fbob0xri"]
+[gd_scene load_steps=9 format=4 uid="uid://c82u6fbob0xri"]
 
-[ext_resource type="PackedScene" uid="uid://tp5wnpmjeysl" path="res://entities/player/player.tscn" id="1_2mgkc"]
+[ext_resource type="PackedScene" uid="uid://tp5wnpmjeysl" path="res://entities/player-Arzael/Arzael/player.tscn" id="1_2mgkc"]
 [ext_resource type="PackedScene" uid="uid://c1omw33107auq" path="res://levels/mapa.tscn" id="1_i8ckm"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="6_legw5"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_687qm"]
 [ext_resource type="Script" uid="uid://c5vpg21u6ytin" path="res://levels/goblin_spawner.gd" id="7_legw5"]
-[ext_resource type="PackedScene" uid="uid://s2k3bjpe083d" path="res://entities/Enemies/Goblin.tscn" id="7_vons5"]
-[ext_resource type="PackedScene" uid="uid://budv7p7hsa1hp" path="res://entities/Enemies/goblinTNT_2d.tscn" id="8_687qm"]
+[ext_resource type="PackedScene" uid="uid://budv7p7hsa1hp" path="res://entities/Enemies/Goblin_TNT/goblinTNT_2d.tscn" id="8_687qm"]
 [ext_resource type="PackedScene" uid="uid://b1sovog6p7l6n" path="res://UI/HUD.tscn" id="8_legw5"]
 
 [sub_resource type="Resource" id="Resource_lmpr0"]
@@ -30,17 +29,13 @@ tile_map_data = PackedByteArray("AAAeACkAAQAAAAAAAAAeACUAAQAAAAAAAAAnACgAAQAAAAA
 position = Vector2(89, 15)
 scale = Vector2(1.00725, 1.02551)
 
+[node name="Sprite2D" parent="player/Player_Body" index="1"]
+frame = 26
+
 [node name="Camera2D" parent="player" index="1"]
 position = Vector2(301.812, 0)
 scale = Vector2(0.992802, 0.975125)
 zoom = Vector2(1, 1)
-limit_left = -10000000
-limit_top = -10000000
-limit_right = 10000000
-limit_bottom = 10000000
-
-[node name="Goblin" parent="." instance=ExtResource("7_vons5")]
-position = Vector2(363, 46)
 
 [node name="PhantomCamera2D" type="Node2D" parent="." node_paths=PackedStringArray("follow_target")]
 top_level = true
@@ -56,17 +51,17 @@ limit_target = NodePath("../Map/Water")
 
 [node name="Hud" parent="." instance=ExtResource("8_legw5")]
 
-[node name="UI" parent="Hud/HUD" index="0"]
-offset_left = -50.0
-offset_top = 65.0
-offset_right = -45.0
-offset_bottom = 208.0
-
 [node name="HealthBar" parent="Hud/HUD/UI" index="0" node_paths=PackedStringArray("player")]
 player = NodePath("../../../../player/Player_Body")
 
 [node name="StaminaBar" parent="Hud/HUD/UI" index="1" node_paths=PackedStringArray("player")]
 player = NodePath("../../../../player/Player_Body")
+
+[node name="ManaBar" parent="Hud/HUD/UI" index="2" node_paths=PackedStringArray("player")]
+player = NodePath("../../../../player/Player_Body")
+
+[node name="SpellButton" parent="Hud/HUD/UI/SkillBar" index="0" node_paths=PackedStringArray("player")]
+player = NodePath("../../../../../player/Player_Body")
 
 [node name="GoblinSpawner" type="Node2D" parent="."]
 script = ExtResource("7_legw5")
@@ -80,5 +75,4 @@ position = Vector2(73, 211)
 
 [editable path="Map"]
 [editable path="player"]
-[editable path="Goblin"]
 [editable path="Hud"]

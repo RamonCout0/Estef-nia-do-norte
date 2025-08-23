@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var goblin_scene: PackedScene = preload("res://entities/Enemies/Goblin.tscn") 
+@export var goblin_scene: PackedScene = preload("res://entities/Enemies/Goblin/Goblin.tscn") 
 @export var spawn_time: float = 5.0
 @export var spawn_positions: Array[Vector2] = [
 	Vector2(100, 200),

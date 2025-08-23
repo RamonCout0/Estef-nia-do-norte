@@ -1,9 +1,9 @@
 extends CharacterBody2D
 
-@export var velocidade: float = 120.0
-@export var range_attack: float = 200.0
-@export var distancia_minima: float = 100.0 # distância em que ele foge do player
-@export var tnt_scene: PackedScene = preload("res://entities/Enemies/tnt.tscn") # ajuste o caminho da sua TNT
+@export var velocidade: float = 180.0
+@export var range_attack: float = 100.0
+@export var distancia_minima: float = 150.0 # distância em que ele foge do player
+@export var tnt_scene: PackedScene = preload("res://entities/Enemies/Goblin_TNT/tnt.tscn") # ajuste o caminho da sua TNT
 
 @onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D

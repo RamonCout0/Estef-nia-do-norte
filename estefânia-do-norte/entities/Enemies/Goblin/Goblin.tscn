@@ -1,8 +1,8 @@
-[gd_scene load_steps=14 format=3 uid="uid://mv4hvvpu6avx"]
+[gd_scene load_steps=14 format=3 uid="uid://s2k3bjpe083d"]
 
-[ext_resource type="Script" uid="uid://cri4qk4y831lj" path="res://entities/Enemies/goblin.gd" id="1_e0k72"]
-[ext_resource type="Texture2D" uid="uid://lr1vfcudjna2" path="res://Sprites/Enemies/Torch_Blue.png" id="2_ue77e"]
-[ext_resource type="Texture2D" uid="uid://chyn161boitax" path="res://Sprites/Effects/Dead.png" id="3_qnsqv"]
+[ext_resource type="Script" uid="uid://cri4qk4y831lj" path="res://entities/Enemies/Goblin/goblin.gd" id="1_4djey"]
+[ext_resource type="Texture2D" uid="uid://lr1vfcudjna2" path="res://Sprites/Enemies/Torch_Blue.png" id="2_fopdl"]
+[ext_resource type="Texture2D" uid="uid://chyn161boitax" path="res://Sprites/Effects/Dead.png" id="3_ptmkm"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h644k"]
 radius = 23.0
@@ -28,7 +28,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("3_qnsqv")]
+"values": [ExtResource("3_ptmkm")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -80,7 +80,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("2_ue77e")]
+"values": [ExtResource("2_fopdl")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -144,7 +144,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("2_ue77e")]
+"values": [ExtResource("2_fopdl")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -195,7 +195,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("2_ue77e")]
+"values": [ExtResource("2_fopdl")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -260,7 +260,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("2_ue77e")]
+"values": [ExtResource("2_fopdl")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -311,51 +311,53 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_6kbav"]
 radius = 218.277
 
-[node name="Goblin_Body" type="CharacterBody2D" groups=["Inimigos"]]
+[node name="Goblin" type="Node2D"]
+
+[node name="Goblin_Body" type="CharacterBody2D" parent="." groups=["Inimigos"]]
 collision_layer = 4
 collision_mask = 7
-script = ExtResource("1_e0k72")
+script = ExtResource("1_4djey")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goblin_Body"]
 shape = SubResource("CapsuleShape2D_h644k")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="Goblin_Body"]
 texture_filter = 1
-texture = ExtResource("2_ue77e")
+texture = ExtResource("2_fopdl")
 hframes = 7
 vframes = 5
 
-[node name="Hitbox" type="Area2D" parent="Sprite2D" groups=["Hitbox"]]
+[node name="Hitbox" type="Area2D" parent="Goblin_Body/Sprite2D" groups=["Hitbox"]]
 collision_layer = 32
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goblin_Body/Sprite2D/Hitbox"]
 position = Vector2(59, -3)
 shape = SubResource("RectangleShape2D_6kbav")
 disabled = true
 
-[node name="Hurtbox" type="Area2D" parent="Sprite2D" groups=["Hurtbox"]]
+[node name="Hurtbox" type="Area2D" parent="Goblin_Body/Sprite2D" groups=["Hurtbox"]]
 collision_layer = 4
 collision_mask = 16
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goblin_Body/Sprite2D/Hurtbox"]
 shape = SubResource("CapsuleShape2D_6kbav")
 debug_color = Color(0.992953, 0, 0.244715, 0.42)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Goblin_Body"]
 libraries = {
 &"": SubResource("AnimationLibrary_3n6fs")
 }
 
-[node name="FOV_Goblin" type="Area2D" parent="."]
+[node name="FOV_Goblin" type="Area2D" parent="Goblin_Body"]
 collision_layer = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FOV_Goblin"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goblin_Body/FOV_Goblin"]
 shape = SubResource("CircleShape2D_6kbav")
 debug_color = Color(0.656026, 0.516753, 1.92523e-07, 0.42)
 
-[connection signal="area_entered" from="Sprite2D/Hitbox" to="." method="_on_hitbox_area_entered"]
-[connection signal="area_exited" from="Sprite2D/Hitbox" to="." method="_on_hitbox_area_exited"]
-[connection signal="area_entered" from="Sprite2D/Hurtbox" to="." method="_on_hurtbox_area_entered"]
-[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
-[connection signal="body_entered" from="FOV_Goblin" to="." method="_on_fov_goblin_body_entered"]
-[connection signal="body_exited" from="FOV_Goblin" to="." method="_on_fov_goblin_body_exited"]
+[connection signal="area_entered" from="Goblin_Body/Sprite2D/Hitbox" to="Goblin_Body" method="_on_hitbox_area_entered"]
+[connection signal="area_exited" from="Goblin_Body/Sprite2D/Hitbox" to="Goblin_Body" method="_on_hitbox_area_exited"]
+[connection signal="area_entered" from="Goblin_Body/Sprite2D/Hurtbox" to="Goblin_Body" method="_on_hurtbox_area_entered"]
+[connection signal="animation_finished" from="Goblin_Body/AnimationPlayer" to="Goblin_Body" method="_on_animation_player_animation_finished"]
+[connection signal="body_entered" from="Goblin_Body/FOV_Goblin" to="Goblin_Body" method="_on_fov_goblin_body_entered"]
+[connection signal="body_exited" from="Goblin_Body/FOV_Goblin" to="Goblin_Body" method="_on_fov_goblin_body_exited"]

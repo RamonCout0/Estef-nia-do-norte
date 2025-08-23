@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://bi5wytef54ke"]
+
+[ext_resource type="Script" uid="uid://ch1usb4v3a84m" path="res://entities/player-Arzael/Projectiles/machado.gd" id="1_xgwap"]
+[ext_resource type="Texture2D" uid="uid://clp2jmshscreq" path="res://entities/player-Arzael/Projectiles/machado-arzael.png" id="2_ufuyj"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3nyqh"]
+radius = 15.0
+height = 118.0
+
+[node name="Machado" type="Area2D" groups=["Hitbox"]]
+collision_layer = 16
+collision_mask = 4
+script = ExtResource("1_xgwap")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_3nyqh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = -0.785398
+scale = Vector2(0.338192, 0.338192)
+texture = ExtResource("2_ufuyj")
+
+[node name="Machado" type="Node2D" parent="."]

@@ -1,7 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://s2k3bjpe083d"]
-
-[ext_resource type="PackedScene" uid="uid://mv4hvvpu6avx" path="res://entities/Enemies/Goblin_Body.tscn" id="1_bmx4h"]
-
-[node name="Goblin" type="Node2D"]
-
-[node name="Goblin_Body" parent="." instance=ExtResource("1_bmx4h")]
