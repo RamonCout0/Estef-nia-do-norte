@@ -20,14 +20,11 @@ var corpos_atingidos: Array = []
 
 func _ready():
 	# Configuração inicial da hurtbox
-	hurtbox.monitoring = true
-	hurtbox.body_entered.connect(_on_hurtbox_body_entered)
 
 	# Hitbox da explosão: monitoring true, mas shape desabilitado inicialmente
 	hitbox_explosao.monitoring = true
 	hitbox_shape.disabled = true
 	hitbox_explosao.body_entered.connect(_on_hitbox_explosao_body_entered)
-	hitbox_explosao.area_entered.connect(_on_hitbox_explosao_area_entered)
 
 	anim.play("idle_TNT")
 	anim.animation_finished.connect(_on_anim_finished)
@@ -56,12 +53,7 @@ func explodir():
 	velocity = Vector2.ZERO
 	girando = false
 	sprite_tnt.rotation_degrees = 0
-
-	# Desativa a hurtbox
-	hurtbox.monitoring = false
-
-	# Ativa o shape da hitbox de explosão
-	hitbox_shape.disabled = false
+	
 
 	# Dano imediato a quem já está na área
 	var corpos_na_area = hitbox_explosao.get_overlapping_bodies()

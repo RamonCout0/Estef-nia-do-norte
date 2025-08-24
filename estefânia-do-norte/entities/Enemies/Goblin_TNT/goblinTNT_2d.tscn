@@ -330,3 +330,5 @@ collision_layer = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FOV_Goblin"]
 shape = SubResource("CircleShape2D_v3cy6")
 debug_color = Color(0.656026, 0.516753, 1.92523e-07, 0.42)
+
+[connection signal="area_entered" from="Sprite2D/Hurtbox" to="." method="_on_hurtbox_area_entered"]

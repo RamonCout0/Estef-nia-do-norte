@@ -20,7 +20,6 @@ func _ready() -> void:
 	fov.body_entered.connect(_on_fov_body_entered)
 	fov.body_exited.connect(_on_fov_body_exited)
 	anim.animation_finished.connect(_on_anim_finished)
-	hurtbox.area_entered.connect(_on_hurtbox_area_entered)
 
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
@@ -72,9 +71,12 @@ func process_run() -> void:
 func change_state(new_state: State) -> void:
 	state = new_state
 	match state:
-		State.IDLE:   anim.play("idle_TNT")
-		State.ATTACK: anim.play("attack_TNT")
-		State.RUN:    anim.play("run_TNT")
+		State.IDLE:   
+			anim.play("idle_TNT")
+		State.ATTACK: 
+			anim.play("attack_TNT")
+		State.RUN:    
+			anim.play("run_TNT")
 		State.DEAD:
 			perseguindo = false
 			velocity = Vector2.ZERO

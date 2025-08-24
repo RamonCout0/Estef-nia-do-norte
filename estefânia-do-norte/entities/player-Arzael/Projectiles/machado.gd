@@ -7,6 +7,8 @@ var direction: Vector2 = Vector2.ZERO
 
 @onready var sprite: Sprite2D = $Sprite2D
 
+@export var posture_breaker_add: int = 25
+
 func _ready() -> void:
 	if direction != Vector2.ZERO:
 		rotation = direction.angle()
@@ -31,4 +33,6 @@ func _on_area_entered(area: Area2D) -> void:
 		var inimigo = area.get_parent().get_parent()
 		if inimigo.has_method("take_damage"):
 			inimigo.take_damage(damage)
-			queue_free()
+		if inimigo.has_method("take_posture"):
+			inimigo.take_posture(posture_breaker_add)
+		queue_free()
