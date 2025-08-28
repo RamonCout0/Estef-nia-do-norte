@@ -39,6 +39,7 @@ var canDash : bool = true
 var dash_duration := 0.25
 var parry_window : bool = false
 var parry_window_duration := 0.3
+@onready var throwpoint : Marker2D = $ThrowPoint
 
 # --------- Custos/dano ---------
 @export var throw_mana_cost: int = 10  
@@ -59,7 +60,7 @@ func _ready() -> void:
 	current_stamina = max_stamina
 	anim.animation_finished.connect(_on_animation_finished)
 	updateHud.emit()
-	emit_signal("player_ready", self)
+	print("Player pos:", position, " global:", global_position)
 	
 
 func _physics_process(delta: float) -> void:
@@ -100,7 +101,7 @@ func process_idle() -> void:
 		return
 
 	velocity = Vector2.ZERO
-	anim.play("idle")
+	anim.play("idle_teste")
 	move_and_slide()
 
 func process_run() -> void:
@@ -186,10 +187,11 @@ func start_throw() -> void:
 	anim.play("Warrior_Throw")
 	if machado_scene:
 		var machado = machado_scene.instantiate()
-		machado.global_position = global_position
+		machado.global_position = throwpoint.global_position
 		machado.rotation = mouse_direction.angle()
 		machado.direction = mouse_direction
-		get_parent().add_child(machado)
+		get_tree().current_scene.add_child(machado)
+
 
 func start_dash() -> void:
 	if not canDash or direction == Vector2.ZERO:
@@ -249,7 +251,7 @@ func take_stamina(amount: int):
 func take_damage(amount: int):
 	if current_state == State.GUARD and not parry_window:
 		# Defesa normal → reduz dano
-		amount = int(amount * 0.7) 
+		amount = int(amount * 0.3) 
 		print("Defendeu (Dano mitigado)")
 	elif parry_window:
 		print("Parry ativo, dano anulado!")

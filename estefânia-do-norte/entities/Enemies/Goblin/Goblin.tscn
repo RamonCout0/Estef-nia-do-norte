@@ -1,9 +1,9 @@
-[gd_scene load_steps=18 format=3 uid="uid://s2k3bjpe083d"]
+[gd_scene load_steps=16 format=3 uid="uid://s2k3bjpe083d"]
 
 [ext_resource type="Script" uid="uid://cri4qk4y831lj" path="res://entities/Enemies/Goblin/goblin.gd" id="1_4djey"]
 [ext_resource type="Texture2D" uid="uid://lr1vfcudjna2" path="res://Sprites/Enemies/Torch_Blue.png" id="2_fopdl"]
 [ext_resource type="Texture2D" uid="uid://chyn161boitax" path="res://Sprites/Effects/Dead.png" id="3_ptmkm"]
-[ext_resource type="Script" uid="uid://b4omaauxcblv0" path="res://entities/Enemies/Goblin/enemy_heath_bar.gd" id="4_fopdl"]
+[ext_resource type="PackedScene" uid="uid://bc46k8d0k3qk6" path="res://entities/Enemies/enemy_hud.tscn" id="4_fopdl"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h644k"]
 radius = 32.0
@@ -66,6 +66,22 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+}
+
+[sub_resource type="Animation" id="Animation_fopdl"]
+resource_name = "Goblin-Hitted"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.133333, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_6kbav"]
@@ -246,6 +262,18 @@ tracks/4/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite2D:self_modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_site0"]
 resource_name = "idle"
@@ -303,6 +331,7 @@ tracks/3/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3n6fs"]
 _data = {
 &"Dead_goblin": SubResource("Animation_f52ub"),
+&"Goblin-Hitted": SubResource("Animation_fopdl"),
 &"Goblin_Attack": SubResource("Animation_6kbav"),
 &"Goblin_Run": SubResource("Animation_yfmbo"),
 &"RESET": SubResource("Animation_jqgrt"),
@@ -312,110 +341,57 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_6kbav"]
 radius = 218.277
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ptmkm"]
-bg_color = Color(0, 0, 0, 0.152941)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mo3d8"]
-bg_color = Color(0.953125, 0.18988, 0.18988, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fopdl"]
-bg_color = Color(1, 1, 1, 1)
-
-[node name="Goblin" type="Node2D"]
-
-[node name="Goblin_Body" type="CharacterBody2D" parent="." groups=["Inimigos"]]
+[node name="Goblin" type="CharacterBody2D" groups=["Inimigos"]]
 collision_layer = 4
-collision_mask = 7
+collision_mask = 6
 script = ExtResource("1_4djey")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Goblin_Body"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_h644k")
 
-[node name="Sprite2D" type="Sprite2D" parent="Goblin_Body"]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
 texture = ExtResource("2_fopdl")
 hframes = 7
 vframes = 5
 
-[node name="Hitbox" type="Area2D" parent="Goblin_Body/Sprite2D" groups=["Hitbox"]]
+[node name="Hitbox" type="Area2D" parent="Sprite2D" groups=["Hitbox"]]
 collision_layer = 32
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Goblin_Body/Sprite2D/Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Hitbox"]
 position = Vector2(59, -3)
 shape = SubResource("RectangleShape2D_6kbav")
 disabled = true
 
-[node name="Hurtbox" type="Area2D" parent="Goblin_Body/Sprite2D" groups=["Hurtbox"]]
+[node name="Hurtbox" type="Area2D" parent="Sprite2D" groups=["Hurtbox"]]
 collision_layer = 4
 collision_mask = 16
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Goblin_Body/Sprite2D/Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Hurtbox"]
 shape = SubResource("CapsuleShape2D_6kbav")
 debug_color = Color(0.992953, 0, 0.244715, 0.42)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Goblin_Body"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_3n6fs")
 }
 
-[node name="FOV_Goblin" type="Area2D" parent="Goblin_Body"]
+[node name="FOV_Goblin" type="Area2D" parent="."]
 collision_layer = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Goblin_Body/FOV_Goblin"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FOV_Goblin"]
 shape = SubResource("CircleShape2D_6kbav")
 debug_color = Color(0.656026, 0.516753, 1.92523e-07, 0.42)
 
-[node name="Control" type="Control" parent="Goblin_Body"]
-layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -36.0
-offset_top = -36.0
-offset_right = 36.0
-offset_bottom = 36.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
+[node name="Enemy_HUD" parent="." instance=ExtResource("4_fopdl")]
 
-[node name="Enemy_HeathBar" type="ProgressBar" parent="Goblin_Body/Control"]
-custom_minimum_size = Vector2(77, 10.5)
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -38.0
-offset_top = -28.0
-offset_right = 39.0
-offset_bottom = -17.0
-grow_horizontal = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_ptmkm")
-theme_override_styles/fill = SubResource("StyleBoxFlat_mo3d8")
-value = 100.0
-show_percentage = false
-script = ExtResource("4_fopdl")
+[node name="Goblin" type="Node2D" parent="."]
 
-[node name="Enemy_PostureBar" type="ProgressBar" parent="Goblin_Body/Control"]
-custom_minimum_size = Vector2(77, 5)
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -38.0
-offset_top = -16.0
-offset_right = 39.0
-offset_bottom = -11.0
-grow_horizontal = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_ptmkm")
-theme_override_styles/fill = SubResource("StyleBoxFlat_fopdl")
-show_percentage = false
-script = ExtResource("4_fopdl")
+[connection signal="area_entered" from="Sprite2D/Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="area_exited" from="Sprite2D/Hitbox" to="." method="_on_hitbox_area_exited"]
+[connection signal="area_entered" from="Sprite2D/Hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="body_entered" from="FOV_Goblin" to="." method="_on_fov_goblin_body_entered"]
+[connection signal="body_exited" from="FOV_Goblin" to="." method="_on_fov_goblin_body_exited"]
 
-[connection signal="area_entered" from="Goblin_Body/Sprite2D/Hitbox" to="Goblin_Body" method="_on_hitbox_area_entered"]
-[connection signal="area_exited" from="Goblin_Body/Sprite2D/Hitbox" to="Goblin_Body" method="_on_hitbox_area_exited"]
-[connection signal="area_entered" from="Goblin_Body/Sprite2D/Hurtbox" to="Goblin_Body" method="_on_hurtbox_area_entered"]
-[connection signal="animation_finished" from="Goblin_Body/AnimationPlayer" to="Goblin_Body" method="_on_animation_player_animation_finished"]
-[connection signal="body_entered" from="Goblin_Body/FOV_Goblin" to="Goblin_Body" method="_on_fov_goblin_body_entered"]
-[connection signal="body_exited" from="Goblin_Body/FOV_Goblin" to="Goblin_Body" method="_on_fov_goblin_body_exited"]
+[editable path="Enemy_HUD"]

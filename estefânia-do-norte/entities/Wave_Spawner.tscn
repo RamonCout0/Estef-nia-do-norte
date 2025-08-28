@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://frvw2ef56juv"]
+
+[ext_resource type="Script" uid="uid://di55bv8xh6y6x" path="res://entities/wave_spawner.gd" id="1_a80wr"]
+[ext_resource type="PackedScene" uid="uid://s2k3bjpe083d" path="res://entities/Enemies/Goblin/Goblin.tscn" id="2_esafg"]
+[ext_resource type="PackedScene" uid="uid://budv7p7hsa1hp" path="res://entities/Enemies/Goblin_TNT/goblinTNT.tscn" id="3_esafg"]
+[ext_resource type="FontFile" uid="uid://b7mo7ivemu7vc" path="res://Sprites/UI/Alice in Wonderland.ttf" id="4_x0i5m"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2gk7r"]
+font = ExtResource("4_x0i5m")
+font_size = 28
+
+[node name="WaveSpawner" type="Node2D"]
+script = ExtResource("1_a80wr")
+goblin = ExtResource("2_esafg")
+goblintnt = ExtResource("3_esafg")
+
+[node name="SpawnerUI" type="CanvasLayer" parent="."]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SpawnerUI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -23.0
+offset_right = 23.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="Minute" type="Label" parent="SpawnerUI/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0 :"
+label_settings = SubResource("LabelSettings_2gk7r")
+
+[node name="Label2" type="Label" parent="SpawnerUI/HBoxContainer"]
+layout_mode = 2
+
+[node name="Second" type="Label" parent="SpawnerUI/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "00"
+label_settings = SubResource("LabelSettings_2gk7r")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="Timer2" type="Timer" parent="."]
+
+[node name="Timer3" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

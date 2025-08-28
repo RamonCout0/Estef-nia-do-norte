@@ -1,8 +1,9 @@
-[gd_scene load_steps=13 format=3 uid="uid://budv7p7hsa1hp"]
+[gd_scene load_steps=14 format=3 uid="uid://budv7p7hsa1hp"]
 
 [ext_resource type="Texture2D" uid="uid://dp38t6tyqyk0b" path="res://Sprites/Enemies/TNT_Blue.png" id="1_sfx38"]
-[ext_resource type="Script" uid="uid://ugii2x8hichu" path="res://entities/Enemies/Goblin_TNT/goblin_tnt_2d.gd" id="1_x5a1c"]
+[ext_resource type="Script" uid="uid://ugii2x8hichu" path="res://entities/Enemies/Goblin_TNT/goblin_tnt.gd" id="1_x5a1c"]
 [ext_resource type="Texture2D" uid="uid://chyn161boitax" path="res://Sprites/Effects/Dead.png" id="3_v3cy6"]
+[ext_resource type="PackedScene" uid="uid://bc46k8d0k3qk6" path="res://entities/Enemies/enemy_hud.tscn" id="4_nqrx6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v3cy6"]
 radius = 23.0
@@ -331,4 +332,8 @@ collision_layer = 4
 shape = SubResource("CircleShape2D_v3cy6")
 debug_color = Color(0.656026, 0.516753, 1.92523e-07, 0.42)
 
+[node name="Enemy_HUD" parent="." instance=ExtResource("4_nqrx6")]
+
 [connection signal="area_entered" from="Sprite2D/Hurtbox" to="." method="_on_hurtbox_area_entered"]
+
+[editable path="Enemy_HUD"]

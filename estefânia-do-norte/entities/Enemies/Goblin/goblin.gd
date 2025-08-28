@@ -19,22 +19,22 @@ var atacando: bool = false
 @export var max_hp: int: set = _set_max_hp
 func _set_max_hp(value: int):
 	max_hp = value
-	$Control/Enemy_HeathBar.max_value = value
+	$Enemy_HUD/Enemy_HeathBar.max_value = value
 	
 var current_hp : int: set = _set_hp
 func  _set_hp(value:int ):
 	current_hp = value
-	$Control/Enemy_HeathBar.value = value
+	$Enemy_HUD/Enemy_HeathBar.value = value
 	
 @export var max_postureBreaker : int: set = _set_max_postureBreaker
 func _set_max_postureBreaker(value: int):
 	max_postureBreaker = value
-	$Control/Enemy_PostureBar.value = value
+	$Enemy_HUD/Enemy_PostureBar.value = value
 	
 var current_postureBreaker : int: set = _set_postureBreaker
 func _set_postureBreaker(value: int):
 	current_postureBreaker = value
-	$Control/Enemy_PostureBar. value = value
+	$Enemy_HUD/Enemy_PostureBar. value = value
 
 # Signals
 
@@ -199,6 +199,9 @@ func stun(time: float) -> void:
 
 func take_damage(amount: int):
 	current_hp -= amount
+	var tween = create_tween()
+	tween.tween_property(sprite, "modulate", Color.RED, 0.1)
+	tween.tween_property(sprite, "modulate", Color.WHITE, 0.1)
 	if current_hp <= 0:
 		change_state(State.DEAD)
 		

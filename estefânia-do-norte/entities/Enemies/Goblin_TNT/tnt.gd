@@ -14,8 +14,8 @@ var girando: bool = false
 var corpos_atingidos: Array = []
 
 # Configurações exportáveis
-@export var speed: float = 300.0
-@export var dano: int = 50
+@export var speed: float = 150.0
+@export var dano: int = 30
 @export var rotacao_speed: float = 720.0
 
 func _ready():

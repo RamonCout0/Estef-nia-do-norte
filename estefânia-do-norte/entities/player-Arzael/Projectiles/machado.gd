@@ -18,15 +18,10 @@ func _physics_process(delta: float) -> void:
 		return
 
 	# Move o machado
-	position += direction * speed * delta
+	global_position += direction * speed * delta
 
 	# Gira o machado continuamente
 	rotation += rotation_speed * delta
-
-	# Remove se sair da tela
-	var viewport = get_viewport_rect()
-	if not viewport.has_point(global_position):
-		queue_free()
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Hurtbox"):
@@ -36,3 +31,7 @@ func _on_area_entered(area: Area2D) -> void:
 		if inimigo.has_method("take_posture"):
 			inimigo.take_posture(posture_breaker_add)
 		queue_free()
+
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	queue_free()
