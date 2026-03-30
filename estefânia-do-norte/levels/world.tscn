@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=4 uid="uid://c82u6fbob0xri"]
+[gd_scene format=4 uid="uid://c82u6fbob0xri"]
 
 [ext_resource type="PackedScene" uid="uid://tp5wnpmjeysl" path="res://entities/player-Arzael/Arzael/player.tscn" id="1_2mgkc"]
 [ext_resource type="PackedScene" uid="uid://c1omw33107auq" path="res://levels/mapa.tscn" id="1_i8ckm"]
@@ -9,13 +9,10 @@
 
 [sub_resource type="Resource" id="Resource_lmpr0"]
 script = ExtResource("7_687qm")
-duration = 1.0
-transition = 0
-ease = 2
 
-[node name="world" type="Node2D"]
+[node name="world" type="Node2D" unique_id=404662970]
 
-[node name="Map" parent="." instance=ExtResource("1_i8ckm")]
+[node name="Map" parent="." unique_id=1589384468 instance=ExtResource("1_i8ckm")]
 position = Vector2(-2045, -1199)
 
 [node name="construction" parent="Map" index="7"]
@@ -24,15 +21,15 @@ tile_map_data = PackedByteArray("AABKAB0AAQAAAAAAAABPAB0ABQAAAAAAAABFAB0ABQAAAAA
 [node name="Decorations" parent="Map" index="8"]
 tile_map_data = PackedByteArray("AAAeACkAAQAAAAAAAAAeACUAAQAAAAAAAAAnACgAAQAAAAAAAAAlACQAAQAAAAAAAAAiACkAAQAAAAAAAAAhACUAAQAAAAAAAAApACUAAQAAAAAAAAAkACEAAQAAAAAAAAAcAB0AAQAAAAAAAAAiABwAAQAAAAAAAAAdACIAAQAAAAAAAAAhACIAAQAAAAAAAAAkACcAAQAAAAAAAAAlAB4AAQAAAAAAAAAoACAAAQAAAAAAAAAnACMAAQAAAAAAAAAcACcAAQAAAAAAAAAlACsAAQAAAAAAAAAsACwAAQAAAAAAAAAsACsAAQAAAAAAAAAtACUAAQAAAAAAAAAqAB0AAQAAAAAAAAAxACIAAQAAAAAAAAAzACgAAQAAAAAAAAAuACoAAQAAAAAAAAAwACUAAQAAAAAAAAAtACAAAQAAAAAAAAArACIAAQAAAAAAAAAqACkAAQAAAAAAAAAoACsAAQAAAAAAAAAeACwAAQAAAAAAAAAgACgAAQAAAAAAAAAhACwAAQAAAAAAAAAtACgAAAAAAAAAAAApACIAAAAAAAAAAAAvACMAAAAAAAAAAAAmACcAAAAAAAAAAAAiACQAAAAAAAAAAAAeACgAAAAAAAAAAAAfACMAAAAAAAAAAAAjACsAAAAAAAAAAAAwACkAAAAAAAAAAABKABYAAQAAAAAAAABKAA8AAQAAAAAAAABQABkAAQAAAAAAAABDABsAAQAAAAAAAABFABUAAQAAAAAAAABQABMAAQAAAAAAAAA=")
 
-[node name="player" parent="." instance=ExtResource("1_2mgkc")]
+[node name="player" parent="." unique_id=860870611 instance=ExtResource("1_2mgkc")]
 position = Vector2(792, -236)
 scale = Vector2(1.00725, 1.02551)
 
 [node name="Camera2D" parent="player" index="1"]
-scale = Vector2(0.992802, 0.975125)
+scale = Vector2(0.9928023, 0.9751247)
 zoom = Vector2(1, 1)
 
-[node name="PhantomCamera2D" type="Node2D" parent="." node_paths=PackedStringArray("follow_target")]
+[node name="PhantomCamera2D" type="Node2D" parent="." unique_id=1795267642 node_paths=PackedStringArray("follow_target")]
 top_level = true
 position = Vector2(792, -236)
 scale = Vector2(6.31242, 1)
@@ -44,7 +41,7 @@ dead_zone_width = 0.054
 dead_zone_height = 0.097
 limit_target = NodePath("../Map/Water")
 
-[node name="Hud" parent="." instance=ExtResource("8_legw5")]
+[node name="Hud" parent="." unique_id=1588229553 instance=ExtResource("8_legw5")]
 
 [node name="HealthBar" parent="Hud/HUD/UI" index="0" node_paths=PackedStringArray("player")]
 player = NodePath("../../../../player/Player_Body")
@@ -58,7 +55,7 @@ player = NodePath("../../../../player/Player_Body")
 [node name="SpellButton" parent="Hud/HUD/UI/SkillBar" index="0" node_paths=PackedStringArray("player")]
 player = NodePath("../../../../../player/Player_Body")
 
-[node name="WaveSpawner" parent="." node_paths=PackedStringArray("player") instance=ExtResource("6_vons5")]
+[node name="WaveSpawner" parent="." unique_id=2104583658 node_paths=PackedStringArray("player") instance=ExtResource("6_vons5")]
 player = NodePath("../player/Player_Body")
 
 [editable path="Map"]
